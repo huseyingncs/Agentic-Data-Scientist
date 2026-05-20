@@ -1,0 +1,72 @@
+{
+  "status": "needs_attention",
+  "best_model": "SVC_RBF",
+  "issues": [
+    "Class imbalance is substantial.",
+    "Model ranking may be unstable across folds."
+  ],
+  "suggestions": [
+    "Dataset is small; interpret perfect or near-perfect scores carefully and prefer simpler, more stable approaches.",
+    "Because the dataset is small, watch for unstable results from a single train/test split.",
+    "High-cardinality features were detected, and compact OHE mitigation was applied.",
+    "Large pre-mitigation OHE risk was detected, but compact OHE was applied to control category expansion.",
+    "Consider class_weight, threshold tuning, SMOTE, or stronger minority-class evaluation.",
+    "The top two models are not clearly separated by paired statistical tests across CV folds.",
+    "Bootstrap confidence interval for fold-wise balanced-accuracy difference is relatively wide, suggesting instability.",
+    "The minority class is substantially harder than the majority class.",
+    "Minority-class precision is higher than recall, suggesting more false negatives.",
+    "False positives exceed false negatives in the binary confusion matrix."
+  ],
+  "recommended_actions": [
+    "enable_imbalance_controls",
+    "switch_to_precision_aware_selection",
+    "focus_top_models",
+    "increase_search_budget",
+    "lower_decision_threshold"
+  ],
+  "replan_recommended": true,
+  "statistical_tests": {
+    "available": true,
+    "best_model": "SVC_RBF",
+    "runner_up_model": "RandomForest",
+    "n_folds": 5,
+    "paired_ttest": {
+      "statistic": -0.6874848774947584,
+      "pvalue": 0.5295656299030744
+    },
+    "wilcoxon": {
+      "statistic": 6.0,
+      "pvalue": 0.8125
+    },
+    "bootstrap_ci_mean_difference_balanced_accuracy": {
+      "low": -0.053769100169779385,
+      "high": 0.013412563667232646,
+      "mean_difference": -0.013565365025466925
+    }
+  },
+  "per_class_diagnosis": {
+    "available": true,
+    "minority_class": "False",
+    "majority_class": "True",
+    "minority_precision": 0.8571428571428571,
+    "minority_recall": 0.75,
+    "minority_f1": 0.8,
+    "majority_precision": 0.9259259259259259,
+    "majority_recall": 0.9615384615384616,
+    "majority_f1": 0.9433962264150944,
+    "false_positive_rate": 0.25,
+    "false_negative_rate": 0.038461538461538464,
+    "false_positive_count": 6,
+    "false_negative_count": 3,
+    "notes": [
+      "False positives exceed false negatives in the binary confusion matrix."
+    ]
+  },
+  "improvement_from_previous_iter": {
+    "balanced_accuracy": -0.008013,
+    "minority_precision": 0.065476,
+    "selection_score": -0.044672
+  },
+  "significant_improvement": false,
+  "diminishing_returns": false
+}

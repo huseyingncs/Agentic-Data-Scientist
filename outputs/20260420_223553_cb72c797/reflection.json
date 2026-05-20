@@ -1,0 +1,69 @@
+{
+  "status": "needs_attention",
+  "best_model": "DummyMostFrequent",
+  "issues": [
+    "Best model only 0.000 better than baseline. Weak signal or pipeline issues.",
+    "Macro F1 score is modest (<0.60).",
+    "Class imbalance is substantial.",
+    "Minority-class recall is weak."
+  ],
+  "suggestions": [
+    "Check for target leakage, verify target quality, or improve feature engineering.",
+    "Try different models, tune hyperparameters, or improve preprocessing.",
+    "Consider class_weight, threshold tuning, SMOTE, or stronger minority-class evaluation.",
+    "The top model shows statistically supported superiority over the runner-up across CV folds.",
+    "The minority class appears difficult; consider stronger imbalance handling or threshold adjustment.",
+    "The minority class is substantially harder than the majority class.",
+    "False negatives exceed false positives in the binary confusion matrix.",
+    "Both hold-out and cross-validation balanced accuracy are low, suggesting possible underfitting."
+  ],
+  "recommended_actions": [
+    "enable_imbalance_controls",
+    "switch_to_precision_aware_selection"
+  ],
+  "replan_recommended": true,
+  "statistical_tests": {
+    "available": true,
+    "best_model": "DummyMostFrequent",
+    "runner_up_model": "RandomForest",
+    "n_folds": 5,
+    "paired_ttest": {
+      "statistic": null,
+      "pvalue": null
+    },
+    "wilcoxon": {
+      "statistic": 0.0,
+      "pvalue": 1.0
+    },
+    "bootstrap_ci_mean_difference_balanced_accuracy": {
+      "low": null,
+      "high": null,
+      "mean_difference": 0.0
+    }
+  },
+  "per_class_diagnosis": {
+    "available": true,
+    "minority_class": "1",
+    "majority_class": "0",
+    "minority_precision": 0.0,
+    "minority_recall": 0.0,
+    "minority_f1": 0.0,
+    "majority_precision": 0.99,
+    "majority_recall": 1.0,
+    "majority_f1": 0.9949748743718593,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 1.0,
+    "false_positive_count": 0,
+    "false_negative_count": 2,
+    "notes": [
+      "False negatives exceed false positives in the binary confusion matrix."
+    ]
+  },
+  "improvement_from_previous_iter": {
+    "balanced_accuracy": 0.0,
+    "minority_precision": 0.0,
+    "selection_score": -0.05
+  },
+  "significant_improvement": false,
+  "diminishing_returns": true
+}

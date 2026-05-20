@@ -1,0 +1,41 @@
+BEST MODEL SUMMARY
+============================================================
+Best model name: SVC_RBF
+Balanced accuracy: 0.9967320261437909
+Minority precision: 0.991869918699187
+Selection score: 1.0
+F1 macro: 0.9963198394111743
+
+Pipeline object:
+Pipeline(steps=[('preprocess',
+                 ColumnTransformer(transformers=[('num',
+                                                  Pipeline(steps=[('imputer',
+                                                                   SimpleImputer(strategy='median')),
+                                                                  ('scaler',
+                                                                   StandardScaler())]),
+                                                  ['variance', 'skewness',
+                                                   'curtosis', 'entropy']),
+                                                 ('cat',
+                                                  Pipeline(steps=[('imputer',
+                                                                   SimpleImputer(strategy='most_frequent')),
+                                                                  ('onehot',
+                                                                   OneHotEncoder(handle_unknown='ignore',
+                                                                                 sparse_output=False))]),
+                                                  [])])),
+                ('model', SVC(C=10.0, gamma=0.1, probability=True))])
+
+Named steps:
+- preprocess: ColumnTransformer(transformers=[('num',
+                                 Pipeline(steps=[('imputer',
+                                                  SimpleImputer(strategy='median')),
+                                                 ('scaler', StandardScaler())]),
+                                 ['variance', 'skewness', 'curtosis',
+                                  'entropy']),
+                                ('cat',
+                                 Pipeline(steps=[('imputer',
+                                                  SimpleImputer(strategy='most_frequent')),
+                                                 ('onehot',
+                                                  OneHotEncoder(handle_unknown='ignore',
+                                                                sparse_output=False))]),
+                                 [])])
+- model: SVC(C=10.0, gamma=0.1, probability=True)

@@ -1,0 +1,11 @@
+[2026-04-20T22:22:29Z] [AgenticDataScientist] Run started.
+[2026-04-20T22:22:29Z] [AgenticDataScientist] User threshold_tuning override: None
+[2026-04-20T22:22:29Z] [AgenticDataScientist] User SMOTE override: None
+[2026-04-20T22:22:29Z] [AgenticDataScientist] User tuning override: None
+[2026-04-20T22:22:29Z] [AgenticDataScientist] Memory enabled: True
+[2026-04-20T22:22:29Z] [AgenticDataScientist] CV enabled: True
+[2026-04-20T22:22:29Z] [AgenticDataScientist] USING STRONGEST ORCHESTRATOR VERSION
+[2026-04-20T22:22:29Z] [AgenticDataScientist] Loading dataset: data/customer_churn_demo.csv
+[2026-04-20T22:22:29Z] [AgenticDataScientist] Step load_data failed on attempt 1; retrying...
+[2026-04-20T22:22:29Z] [AgenticDataScientist] Loading dataset: data/customer_churn_demo.csv
+[2026-04-20T22:22:29Z] [AgenticDataScientist] Step load_data failed after 2 attempt(s).

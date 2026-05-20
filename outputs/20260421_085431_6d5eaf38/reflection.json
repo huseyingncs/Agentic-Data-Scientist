@@ -1,0 +1,55 @@
+{
+  "status": "ok",
+  "best_model": "SVC_RBF",
+  "issues": [],
+  "suggestions": [
+    "The top two models are not clearly separated by paired statistical tests across CV folds.",
+    "False positives exceed false negatives in the binary confusion matrix."
+  ],
+  "recommended_actions": [],
+  "replan_recommended": true,
+  "statistical_tests": {
+    "available": true,
+    "best_model": "SVC_RBF",
+    "runner_up_model": "GradientBoosting",
+    "n_folds": 5,
+    "paired_ttest": {
+      "statistic": 2.0673612888219917,
+      "pvalue": 0.1075512259635379
+    },
+    "wilcoxon": {
+      "statistic": 0.0,
+      "pvalue": 0.125
+    },
+    "bootstrap_ci_mean_difference_balanced_accuracy": {
+      "low": 0.0024590163934425924,
+      "high": 0.011488958135753968,
+      "mean_difference": 0.005744479067876962
+    }
+  },
+  "per_class_diagnosis": {
+    "available": true,
+    "minority_class": "1",
+    "majority_class": "0",
+    "minority_precision": 0.991869918699187,
+    "minority_recall": 1.0,
+    "minority_f1": 0.9959183673469387,
+    "majority_precision": 1.0,
+    "majority_recall": 0.9934640522875817,
+    "majority_f1": 0.9967213114754099,
+    "false_positive_rate": 0.006535947712418301,
+    "false_negative_rate": 0.0,
+    "false_positive_count": 1,
+    "false_negative_count": 0,
+    "notes": [
+      "False positives exceed false negatives in the binary confusion matrix."
+    ]
+  },
+  "improvement_from_previous_iter": {
+    "balanced_accuracy": 0.0,
+    "minority_precision": 0.0,
+    "selection_score": 0.0
+  },
+  "significant_improvement": false,
+  "diminishing_returns": true
+}

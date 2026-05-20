@@ -1,0 +1,66 @@
+{
+  "shape": {
+    "rows": 1372,
+    "cols": 5
+  },
+  "columns": [
+    "variance",
+    "skewness",
+    "curtosis",
+    "entropy",
+    "class"
+  ],
+  "missing_pct": {
+    "variance": 0.0,
+    "skewness": 0.0,
+    "curtosis": 0.0,
+    "entropy": 0.0,
+    "class": 0.0
+  },
+  "target": "class",
+  "target_dtype": "int64",
+  "is_classification": true,
+  "n_numeric": 4,
+  "n_categorical": 0,
+  "total_missing_pct": 0.0,
+  "n_classes": 2,
+  "high_cardinality_categoricals": [],
+  "n_high_cardinality_categoricals": 0,
+  "constant_columns": [],
+  "n_constant_columns": 0,
+  "feature_types": {
+    "numeric": [
+      "variance",
+      "skewness",
+      "curtosis",
+      "entropy"
+    ],
+    "categorical": []
+  },
+  "n_unique_by_col": {
+    "variance": 1338,
+    "skewness": 1256,
+    "curtosis": 1270,
+    "entropy": 1156,
+    "class": 2
+  },
+  "estimated_ohe_dim": 0,
+  "notes": [
+    "Replan: adjusting strategy after reflection."
+  ],
+  "class_counts": {
+    "0": 762,
+    "1": 610
+  },
+  "imbalance_ratio": 1.249,
+  "encoding_strategy": {
+    "compact_ohe_applied": false,
+    "high_cardinality_detected": false,
+    "high_cardinality_columns": [],
+    "estimated_ohe_dim_before": 0,
+    "handle_unknown": "ignore",
+    "min_frequency": null,
+    "max_categories": null,
+    "encoding_mode_used": "standard_ohe"
+  }
+}

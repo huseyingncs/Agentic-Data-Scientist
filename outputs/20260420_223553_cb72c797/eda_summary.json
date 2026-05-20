@@ -1,0 +1,104 @@
+{
+  "shape": {
+    "rows": 1000,
+    "cols": 14
+  },
+  "columns": [
+    "age",
+    "monthly_income",
+    "loan_amount",
+    "credit_score",
+    "late_payments_12m",
+    "debt_to_income",
+    "years_employed",
+    "num_credit_cards",
+    "has_mortgage",
+    "employment_type",
+    "residence_type",
+    "loan_purpose",
+    "region",
+    "loan_default"
+  ],
+  "missing_pct": {
+    "age": 0.0,
+    "monthly_income": 4.0,
+    "loan_amount": 0.0,
+    "credit_score": 0.0,
+    "late_payments_12m": 0.0,
+    "debt_to_income": 4.0,
+    "years_employed": 0.0,
+    "num_credit_cards": 0.0,
+    "has_mortgage": 0.0,
+    "employment_type": 4.0,
+    "residence_type": 0.0,
+    "loan_purpose": 0.0,
+    "region": 0.0,
+    "loan_default": 0.0
+  },
+  "target": "loan_default",
+  "target_dtype": "int64",
+  "is_classification": true,
+  "n_numeric": 8,
+  "n_categorical": 5,
+  "total_missing_pct": 0.86,
+  "n_classes": 2,
+  "high_cardinality_categoricals": [],
+  "n_high_cardinality_categoricals": 0,
+  "constant_columns": [],
+  "n_constant_columns": 0,
+  "feature_types": {
+    "numeric": [
+      "age",
+      "monthly_income",
+      "loan_amount",
+      "credit_score",
+      "late_payments_12m",
+      "debt_to_income",
+      "years_employed",
+      "num_credit_cards"
+    ],
+    "categorical": [
+      "has_mortgage",
+      "employment_type",
+      "residence_type",
+      "loan_purpose",
+      "region"
+    ]
+  },
+  "n_unique_by_col": {
+    "age": 45,
+    "monthly_income": 938,
+    "loan_amount": 948,
+    "credit_score": 336,
+    "late_payments_12m": 9,
+    "debt_to_income": 447,
+    "years_employed": 147,
+    "num_credit_cards": 6,
+    "has_mortgage": 2,
+    "employment_type": 4,
+    "residence_type": 3,
+    "loan_purpose": 6,
+    "region": 5,
+    "loan_default": 2
+  },
+  "estimated_ohe_dim": 20,
+  "notes": [
+    "Imbalance detected (ratio >= 3.0): prioritise macro metrics / balanced accuracy.",
+    "Replan: adjusting strategy after reflection."
+  ],
+  "class_counts": {
+    "0": 992,
+    "1": 8
+  },
+  "imbalance_ratio": 124.0,
+  "encoding_strategy": {
+    "compact_ohe_applied": false,
+    "high_cardinality_detected": false,
+    "high_cardinality_columns": [],
+    "estimated_ohe_dim_before": 20,
+    "handle_unknown": "ignore",
+    "min_frequency": null,
+    "max_categories": null,
+    "encoding_mode_used": "standard_ohe"
+  }
+}

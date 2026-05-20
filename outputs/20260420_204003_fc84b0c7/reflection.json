@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "best_model": "LogisticRegression",
+  "issues": [],
+  "suggestions": [
+    "Dataset is small; interpret perfect or near-perfect scores carefully and prefer simpler, more stable approaches.",
+    "Because the dataset is small, watch for unstable results from a single train/test split.",
+    "The top two models are not clearly separated by paired statistical tests across CV folds.",
+    "False positives exceed false negatives in the binary confusion matrix."
+  ],
+  "recommended_actions": [
+    "focus_top_models"
+  ],
+  "replan_recommended": true,
+  "statistical_tests": {
+    "available": true,
+    "best_model": "LogisticRegression",
+    "runner_up_model": "SVC_RBF",
+    "n_folds": 5,
+    "paired_ttest": {
+      "statistic": 0.7342785175523372,
+      "pvalue": 0.5035000967660395
+    },
+    "wilcoxon": {
+      "statistic": 2.0,
+      "pvalue": 0.75
+    },
+    "bootstrap_ci_mean_difference_balanced_accuracy": {
+      "low": -0.00588235294117645,
+      "high": 0.02466460268317856,
+      "mean_difference": 0.00644994840041282
+    }
+  },
+  "per_class_diagnosis": {
+    "available": true,
+    "minority_class": "0",
+    "majority_class": "1",
+    "minority_precision": 0.975609756097561,
+    "minority_recall": 0.9523809523809523,
+    "minority_f1": 0.963855421686747,
+    "majority_precision": 0.9726027397260274,
+    "majority_recall": 0.9861111111111112,
+    "majority_f1": 0.9793103448275862,
+    "false_positive_rate": 0.047619047619047616,
+    "false_negative_rate": 0.013888888888888888,
+    "false_positive_count": 2,
+    "false_negative_count": 1,
+    "notes": [
+      "False positives exceed false negatives in the binary confusion matrix."
+    ]
+  },
+  "improvement_from_previous_iter": {
+    "balanced_accuracy": 0.022817,
+    "minority_precision": 0.103269,
+    "selection_score": 0.0
+  },
+  "significant_improvement": true,
+  "diminishing_returns": false
+}

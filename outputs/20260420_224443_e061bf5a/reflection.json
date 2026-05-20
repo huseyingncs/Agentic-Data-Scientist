@@ -1,0 +1,63 @@
+{
+  "status": "needs_attention",
+  "best_model": "GradientBoosting",
+  "issues": [
+    "Model ranking may be unstable across folds."
+  ],
+  "suggestions": [
+    "The top two models are not clearly separated by paired statistical tests across CV folds.",
+    "Bootstrap confidence interval for fold-wise balanced-accuracy difference is relatively wide, suggesting instability.",
+    "Minority-class recall is higher than precision, suggesting more false positives.",
+    "False negatives exceed false positives in the binary confusion matrix."
+  ],
+  "recommended_actions": [
+    "focus_top_models",
+    "increase_search_budget",
+    "raise_decision_threshold"
+  ],
+  "replan_recommended": true,
+  "statistical_tests": {
+    "available": true,
+    "best_model": "GradientBoosting",
+    "runner_up_model": "LogisticRegression",
+    "n_folds": 5,
+    "paired_ttest": {
+      "statistic": 0.19011727515733995,
+      "pvalue": 0.858475658550988
+    },
+    "wilcoxon": {
+      "statistic": 5.0,
+      "pvalue": 1.0
+    },
+    "bootstrap_ci_mean_difference_balanced_accuracy": {
+      "low": -0.026427235311820826,
+      "high": 0.02499999999999991,
+      "mean_difference": 0.002678571428571375
+    }
+  },
+  "per_class_diagnosis": {
+    "available": true,
+    "minority_class": "bad",
+    "majority_class": "good",
+    "minority_precision": 0.5375,
+    "minority_recall": 0.7166666666666667,
+    "minority_f1": 0.6142857142857143,
+    "majority_precision": 0.8583333333333333,
+    "majority_recall": 0.7357142857142858,
+    "majority_f1": 0.7923076923076923,
+    "false_positive_rate": 0.2833333333333333,
+    "false_negative_rate": 0.2642857142857143,
+    "false_positive_count": 17,
+    "false_negative_count": 37,
+    "notes": [
+      "False negatives exceed false positives in the binary confusion matrix."
+    ]
+  },
+  "improvement_from_previous_iter": {
+    "balanced_accuracy": 0.0,
+    "minority_precision": 0.0,
+    "selection_score": 0.0
+  },
+  "significant_improvement": false,
+  "diminishing_returns": true
+}

@@ -1,0 +1,163 @@
+{
+  "steps": [
+    {
+      "name": "profile_dataset",
+      "reason": "Always profile the dataset first.",
+      "enabled": true
+    },
+    {
+      "name": "build_preprocessor",
+      "reason": "Use encoding mode: standard_ohe",
+      "enabled": true
+    },
+    {
+      "name": "check_small_dataset_strategy",
+      "reason": "Small dataset detected; prefer stable and simpler approaches.",
+      "enabled": true
+    },
+    {
+      "name": "select_models",
+      "reason": "Select candidate models based on dataset profile.",
+      "enabled": true
+    },
+    {
+      "name": "prioritize_model:RandomForest",
+      "reason": "Memory suggests this model worked well on a similar dataset.",
+      "enabled": true
+    },
+    {
+      "name": "tune_hyperparameters",
+      "reason": "Use lightweight search budget n_iter=5.",
+      "enabled": true
+    },
+    {
+      "name": "train_models",
+      "reason": "Train all enabled candidates.",
+      "enabled": true
+    },
+    {
+      "name": "evaluate",
+      "reason": "Evaluate trained models.",
+      "enabled": true
+    },
+    {
+      "name": "reflect",
+      "reason": "Analyze model outcomes and generate suggestions.",
+      "enabled": true
+    },
+    {
+      "name": "write_report",
+      "reason": "Write markdown summary and save artefacts.",
+      "enabled": true
+    },
+    {
+      "name": "replan_focus_top_models",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_raise_decision_threshold",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_attempt",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    }
+  ],
+  "settings": {
+    "memory_mode": "similarity",
+    "similarity_top_k": 3,
+    "threshold_tuning": true,
+    "use_smote": false,
+    "use_tuning": true,
+    "cv_folds": 5,
+    "search_budget_n_iter": 5,
+    "encoding_mode": "standard_ohe",
+    "focus_top_models_only": true,
+    "threshold_objective": "precision_guarded",
+    "threshold_minority_precision_floor": 0.45,
+    "threshold_grid_mode": "precision_focused"
+  },
+  "summary": [
+    "profile_dataset",
+    "build_preprocessor",
+    "check_small_dataset_strategy",
+    "select_models",
+    "prioritize_model:RandomForest",
+    "tune_hyperparameters",
+    "train_models",
+    "evaluate",
+    "reflect",
+    "write_report",
+    "replan_focus_top_models",
+    "replan_raise_decision_threshold",
+    "replan_attempt"
+  ],
+  "effective_execution": {
+    "threshold_tuning": true,
+    "threshold_objective": "precision_guarded",
+    "threshold_grid_mode": "precision_focused",
+    "threshold_minority_precision_floor": 0.45,
+    "use_smote": false,
+    "use_tuning": true,
+    "cv_folds": 5,
+    "search_budget_n_iter": 5,
+    "encoding_mode": "standard_ohe",
+    "selection_policy": "balanced_accuracy",
+    "selection_minority_precision_floor": null,
+    "selection_score_weights": {},
+    "focus_top_models_only": true,
+    "use_memory": true,
+    "use_cv": true
+  },
+  "memory_context": {
+    "exact_match_found": false,
+    "similar_datasets": [
+      {
+        "fingerprint": "fp_bd5b8633803e",
+        "best_model": "RandomForest",
+        "shape": {
+          "rows": 20,
+          "cols": 6
+        },
+        "imbalance_ratio": 1.0,
+        "total_missing_pct": 0.0,
+        "cosine_similarity": 0.235867,
+        "euclidean_distance": 30.32817,
+        "combined_similarity": 0.164485,
+        "memory_confidence": "very_low"
+      },
+      {
+        "fingerprint": "fp_121e0131d9bf",
+        "best_model": "SVC_RBF",
+        "shape": {
+          "rows": 5000,
+          "cols": 21
+        },
+        "imbalance_ratio": 17.182,
+        "total_missing_pct": 0.0,
+        "cosine_similarity": 0.16921,
+        "euclidean_distance": 33.954098,
+        "combined_similarity": 0.12,
+        "memory_confidence": "very_low"
+      },
+      {
+        "fingerprint": "fp_a19eea707fd3",
+        "best_model": "RandomForest",
+        "shape": {
+          "rows": 508,
+          "cols": 16
+        },
+        "imbalance_ratio": 3.233,
+        "total_missing_pct": 13.89,
+        "cosine_similarity": 0.119486,
+        "euclidean_distance": 33.625992,
+        "combined_similarity": 0.087774,
+        "memory_confidence": "very_low"
+      }
+    ]
+  },
+  "replan_history_length": 2
+}

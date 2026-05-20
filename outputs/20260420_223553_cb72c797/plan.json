@@ -1,0 +1,183 @@
+{
+  "steps": [
+    {
+      "name": "profile_dataset",
+      "reason": "Always profile the dataset first.",
+      "enabled": true
+    },
+    {
+      "name": "build_preprocessor",
+      "reason": "Use encoding mode: standard_ohe",
+      "enabled": true
+    },
+    {
+      "name": "select_models",
+      "reason": "Select candidate models based on dataset profile.",
+      "enabled": true
+    },
+    {
+      "name": "set_precision_guardrails",
+      "reason": "Use minority-precision-aware ranking and constrained threshold tuning.",
+      "enabled": true
+    },
+    {
+      "name": "consult_memory_hint",
+      "reason": "Similar prior runs were found, but confidence was too low to prioritize any specific model.",
+      "enabled": true
+    },
+    {
+      "name": "consider_imbalance_strategy",
+      "reason": "Class imbalance detected; consider SMOTE, threshold tuning, and precision-aware ranking.",
+      "enabled": true
+    },
+    {
+      "name": "tune_hyperparameters",
+      "reason": "Use lightweight search budget n_iter=5.",
+      "enabled": true
+    },
+    {
+      "name": "train_models",
+      "reason": "Train all enabled candidates.",
+      "enabled": true
+    },
+    {
+      "name": "evaluate",
+      "reason": "Evaluate trained models.",
+      "enabled": true
+    },
+    {
+      "name": "reflect",
+      "reason": "Analyze model outcomes and generate suggestions.",
+      "enabled": true
+    },
+    {
+      "name": "write_report",
+      "reason": "Write markdown summary and save artefacts.",
+      "enabled": true
+    },
+    {
+      "name": "replan_enable_imbalance_controls",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_switch_selection_metric",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_attempt",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    }
+  ],
+  "settings": {
+    "memory_mode": "similarity",
+    "memory_confidence": "very_low",
+    "similarity_top_k": 3,
+    "threshold_tuning": true,
+    "threshold_objective": "minority_recall_priority",
+    "threshold_grid_mode": "recall_focused",
+    "threshold_minority_precision_floor": 0.35,
+    "use_smote": true,
+    "use_tuning": true,
+    "cv_folds": 5,
+    "search_budget_n_iter": 5,
+    "encoding_mode": "standard_ohe",
+    "selection_policy": "composite",
+    "selection_minority_precision_floor": 0.4,
+    "selection_score_weights": {
+      "balanced_accuracy": 0.4,
+      "f1_macro": 0.15,
+      "minority_precision": 0.3,
+      "minority_recall": 0.15
+    },
+    "focus_top_models_only": false
+  },
+  "summary": [
+    "profile_dataset",
+    "build_preprocessor",
+    "select_models",
+    "set_precision_guardrails",
+    "consult_memory_hint",
+    "consider_imbalance_strategy",
+    "tune_hyperparameters",
+    "train_models",
+    "evaluate",
+    "reflect",
+    "write_report",
+    "replan_enable_imbalance_controls",
+    "replan_switch_selection_metric",
+    "replan_attempt"
+  ],
+  "effective_execution": {
+    "threshold_tuning": true,
+    "threshold_objective": "minority_recall_priority",
+    "threshold_grid_mode": "recall_focused",
+    "threshold_minority_precision_floor": 0.35,
+    "use_smote": true,
+    "use_tuning": true,
+    "cv_folds": 5,
+    "search_budget_n_iter": 5,
+    "encoding_mode": "standard_ohe",
+    "selection_policy": "composite",
+    "selection_minority_precision_floor": 0.4,
+    "selection_score_weights": {
+      "balanced_accuracy": 0.4,
+      "f1_macro": 0.15,
+      "minority_precision": 0.3,
+      "minority_recall": 0.15
+    },
+    "focus_top_models_only": false,
+    "use_memory": true,
+    "use_cv": true
+  },
+  "memory_context": {
+    "exact_match_found": false,
+    "similar_datasets": [
+      {
+        "fingerprint": "fp_121e0131d9bf",
+        "best_model": "SVC_RBF",
+        "shape": {
+          "rows": 5000,
+          "cols": 21
+        },
+        "imbalance_ratio": 17.182,
+        "total_missing_pct": 0.0,
+        "cosine_similarity": 0.651501,
+        "euclidean_distance": 107.708241,
+        "combined_similarity": 0.426695,
+        "memory_confidence": "very_low"
+      },
+      {
+        "fingerprint": "fp_a19eea707fd3",
+        "best_model": "SVC_RBF",
+        "shape": {
+          "rows": 508,
+          "cols": 16
+        },
+        "imbalance_ratio": 3.233,
+        "total_missing_pct": 13.89,
+        "cosine_similarity": 0.255086,
+        "euclidean_distance": 122.661679,
+        "combined_similarity": 0.168636,
+        "memory_confidence": "very_low"
+      },
+      {
+        "fingerprint": "fp_755babc861ad",
+        "best_model": "SVC_RBF",
+        "shape": {
+          "rows": 1000,
+          "cols": 12
+        },
+        "imbalance_ratio": 1.618,
+        "total_missing_pct": 1.0,
+        "cosine_similarity": 0.254216,
+        "euclidean_distance": 123.811736,
+        "combined_similarity": 0.168045,
+        "memory_confidence": "very_low"
+      }
+    ]
+  },
+  "replan_history_length": 2
+}

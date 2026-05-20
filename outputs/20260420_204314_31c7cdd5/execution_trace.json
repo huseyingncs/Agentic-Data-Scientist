@@ -1,0 +1,268 @@
+{
+  "steps": [
+    {
+      "step": "load_data",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.043,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:43:14Z",
+      "iteration": 0
+    },
+    {
+      "step": "infer_target_column",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.0,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:43:14Z",
+      "iteration": 0
+    },
+    {
+      "step": "profile_dataset",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.037,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:43:14Z",
+      "iteration": 0
+    },
+    {
+      "step": "dataset_fingerprint",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.001,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:43:14Z",
+      "iteration": 0
+    },
+    {
+      "step": "memory_lookup",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.0,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:43:14Z",
+      "iteration": 0
+    },
+    {
+      "step": "memory_lookup",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.0,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:43:14Z",
+      "iteration": 0
+    },
+    {
+      "step": "memory_similarity_lookup",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.0,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:43:14Z",
+      "iteration": 0
+    },
+    {
+      "step": "create_plan",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.0,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:43:14Z",
+      "iteration": 0
+    },
+    {
+      "step": "build_preprocessor",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.0,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:43:14Z",
+      "iteration": 0
+    },
+    {
+      "step": "select_models",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.0,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:43:14Z",
+      "iteration": 0
+    },
+    {
+      "step": "train_models",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 304.144,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:48:18Z",
+      "iteration": 0
+    },
+    {
+      "step": "evaluate",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.61,
+      "artifacts": [
+        "outputs\\20260420_204314_31c7cdd5\\confusion_matrix.png"
+      ],
+      "error": null,
+      "timestamp": "2026-04-20T20:48:19Z",
+      "iteration": 0
+    },
+    {
+      "step": "reflect",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.011,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:48:19Z",
+      "iteration": 0
+    },
+    {
+      "step": "save_artefacts",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.059,
+      "artifacts": [
+        "outputs\\20260420_204314_31c7cdd5\\eda_summary.json",
+        "outputs\\20260420_204314_31c7cdd5\\plan.json",
+        "outputs\\20260420_204314_31c7cdd5\\metrics.json",
+        "outputs\\20260420_204314_31c7cdd5\\reflection.json",
+        "outputs\\20260420_204314_31c7cdd5\\replan_history.json",
+        "outputs\\20260420_204314_31c7cdd5\\best_model.joblib",
+        "outputs\\20260420_204314_31c7cdd5\\best_model_summary.txt"
+      ],
+      "error": null,
+      "timestamp": "2026-04-20T20:48:19Z",
+      "iteration": 0
+    },
+    {
+      "step": "write_report",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.002,
+      "artifacts": [
+        "outputs\\20260420_204314_31c7cdd5\\report.md"
+      ],
+      "error": null,
+      "timestamp": "2026-04-20T20:48:19Z",
+      "iteration": 0
+    },
+    {
+      "step": "update_memory",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.009,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:48:19Z",
+      "iteration": 0
+    },
+    {
+      "step": "build_preprocessor",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.0,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:48:19Z",
+      "iteration": 1
+    },
+    {
+      "step": "select_models",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.0,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:48:19Z",
+      "iteration": 1
+    },
+    {
+      "step": "train_models",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 268.664,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:52:48Z",
+      "iteration": 1
+    },
+    {
+      "step": "evaluate",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.495,
+      "artifacts": [
+        "outputs\\20260420_204314_31c7cdd5\\confusion_matrix.png"
+      ],
+      "error": null,
+      "timestamp": "2026-04-20T20:52:48Z",
+      "iteration": 1
+    },
+    {
+      "step": "reflect",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.009,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:52:48Z",
+      "iteration": 1
+    },
+    {
+      "step": "save_artefacts",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.09,
+      "artifacts": [
+        "outputs\\20260420_204314_31c7cdd5\\eda_summary.json",
+        "outputs\\20260420_204314_31c7cdd5\\plan.json",
+        "outputs\\20260420_204314_31c7cdd5\\metrics.json",
+        "outputs\\20260420_204314_31c7cdd5\\reflection.json",
+        "outputs\\20260420_204314_31c7cdd5\\replan_history.json",
+        "outputs\\20260420_204314_31c7cdd5\\best_model.joblib",
+        "outputs\\20260420_204314_31c7cdd5\\best_model_summary.txt"
+      ],
+      "error": null,
+      "timestamp": "2026-04-20T20:52:48Z",
+      "iteration": 1
+    },
+    {
+      "step": "write_report",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.002,
+      "artifacts": [
+        "outputs\\20260420_204314_31c7cdd5\\report.md"
+      ],
+      "error": null,
+      "timestamp": "2026-04-20T20:52:48Z",
+      "iteration": 1
+    },
+    {
+      "step": "update_memory",
+      "status": "ok",
+      "attempts": 1,
+      "duration_sec": 0.019,
+      "artifacts": [],
+      "error": null,
+      "timestamp": "2026-04-20T20:52:48Z",
+      "iteration": 1
+    }
+  ]
+}

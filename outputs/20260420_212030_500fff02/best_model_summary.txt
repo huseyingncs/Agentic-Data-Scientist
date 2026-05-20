@@ -1,0 +1,63 @@
+BEST MODEL SUMMARY
+============================================================
+Best model name: SVC_RBF
+Balanced accuracy: 0.8557692307692308
+Minority precision: 0.8571428571428571
+Selection score: 0.8532397267849896
+F1 macro: 0.8716981132075472
+
+Pipeline object:
+Pipeline(steps=[('preprocess',
+                 ColumnTransformer(transformers=[('num',
+                                                  Pipeline(steps=[('imputer',
+                                                                   SimpleImputer(strategy='median')),
+                                                                  ('scaler',
+                                                                   StandardScaler())]),
+                                                  ['reporting_year',
+                                                   'scope1_mt_co2e',
+                                                   'scope2_location_mt_co2e',
+                                                   'scope2_market_mt_co2e',
+                                                   'scope3_total_mt_co2e',
+                                                   'scope1_plus_scope2_location_mt',
+                                                   'emissions_intensity_mt_per_musd',
+                                                   'revenue_usd_mi...
+                                                  Pipeline(steps=[('imputer',
+                                                                   SimpleImputer(strategy='most_frequent')),
+                                                                  ('onehot',
+                                                                   OneHotEncoder(handle_unknown='infrequent_if_exist',
+                                                                                 max_categories=50,
+                                                                                 min_frequency=0.01,
+                                                                                 sparse_output=False))]),
+                                                  ['country', 'region',
+                                                   'sector', 'industry',
+                                                   'reporting_standard',
+                                                   'data_source'])])),
+                ('smote', SMOTE(random_state=42)),
+                ('model',
+                 SVC(class_weight='balanced', gamma=0.01, probability=True))])
+
+Named steps:
+- preprocess: ColumnTransformer(transformers=[('num',
+                                 Pipeline(steps=[('imputer',
+                                                  SimpleImputer(strategy='median')),
+                                                 ('scaler', StandardScaler())]),
+                                 ['reporting_year', 'scope1_mt_co2e',
+                                  'scope2_location_mt_co2e',
+                                  'scope2_market_mt_co2e',
+                                  'scope3_total_mt_co2e',
+                                  'scope1_plus_scope2_location_mt',
+                                  'emissions_intensity_mt_per_musd',
+                                  'revenue_usd_millions',
+                                  'net_zero_target_year']),
+                                ('cat',
+                                 Pipeline(steps=[('imputer',
+                                                  SimpleImputer(strategy='most_frequent')),
+                                                 ('onehot',
+                                                  OneHotEncoder(handle_unknown='infrequent_if_exist',
+                                                                max_categories=50,
+                                                                min_frequency=0.01,
+                                                                sparse_output=False))]),
+                                 ['country', 'region', 'sector', 'industry',
+                                  'reporting_standard', 'data_source'])])
+- smote: SMOTE(random_state=42)
+- model: SVC(class_weight='balanced', gamma=0.01, probability=True)

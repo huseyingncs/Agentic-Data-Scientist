@@ -1,0 +1,178 @@
+[
+  {
+    "iteration": 0,
+    "plan_summary": [
+      "profile_dataset",
+      "handle_missing_data",
+      "watch_high_cardinality_categoricals",
+      "watch_large_ohe_expansion",
+      "build_preprocessor",
+      "check_small_dataset_strategy",
+      "select_models",
+      "prioritize_model:RandomForest",
+      "consider_imbalance_strategy",
+      "tune_hyperparameters",
+      "train_models",
+      "evaluate",
+      "reflect",
+      "write_report"
+    ],
+    "plan_settings": {
+      "memory_mode": "exact",
+      "similarity_top_k": 3,
+      "threshold_tuning": true,
+      "use_smote": true,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 5,
+      "encoding_mode": "compact_ohe"
+    },
+    "effective_execution": {
+      "threshold_tuning": true,
+      "threshold_objective": "balanced_accuracy",
+      "threshold_grid_mode": "standard",
+      "threshold_minority_precision_floor": null,
+      "use_smote": true,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 5,
+      "encoding_mode": "compact_ohe",
+      "selection_policy": "balanced_accuracy",
+      "selection_minority_precision_floor": null,
+      "selection_score_weights": {},
+      "focus_top_models_only": false,
+      "use_memory": true,
+      "use_cv": true
+    },
+    "best_model": "RandomForest",
+    "balanced_accuracy": 0.8637820512820513,
+    "minority_precision": 0.7916666666666666,
+    "selection_score": 0.897911714770798,
+    "issues": [
+      "Class imbalance is substantial.",
+      "Model ranking may be unstable across folds."
+    ],
+    "suggestions": [
+      "Dataset is small; interpret perfect or near-perfect scores carefully and prefer simpler, more stable approaches.",
+      "Because the dataset is small, watch for unstable results from a single train/test split.",
+      "High-cardinality features were detected, and compact OHE mitigation was applied.",
+      "Large pre-mitigation OHE risk was detected, but compact OHE was applied to control category expansion.",
+      "Consider class_weight, threshold tuning, SMOTE, or stronger minority-class evaluation.",
+      "The top two models are not clearly separated by paired statistical tests across CV folds.",
+      "Bootstrap confidence interval for fold-wise balanced-accuracy difference is relatively wide, suggesting instability.",
+      "The minority class is substantially harder than the majority class.",
+      "False positives and false negatives are balanced in the binary confusion matrix."
+    ],
+    "recommended_actions": [
+      "enable_imbalance_controls",
+      "switch_to_precision_aware_selection",
+      "focus_top_models",
+      "increase_search_budget"
+    ],
+    "replan_recommended": true,
+    "improvement_from_previous_iter": null,
+    "significant_improvement": false
+  },
+  {
+    "iteration": 1,
+    "plan_summary": [
+      "profile_dataset",
+      "handle_missing_data",
+      "watch_high_cardinality_categoricals",
+      "watch_large_ohe_expansion",
+      "build_preprocessor",
+      "check_small_dataset_strategy",
+      "select_models",
+      "prioritize_model:RandomForest",
+      "consider_imbalance_strategy",
+      "tune_hyperparameters",
+      "train_models",
+      "evaluate",
+      "reflect",
+      "write_report",
+      "replan_enable_imbalance_controls",
+      "replan_switch_selection_metric",
+      "replan_focus_top_models",
+      "replan_increase_search_budget",
+      "replan_attempt"
+    ],
+    "plan_settings": {
+      "memory_mode": "exact",
+      "similarity_top_k": 3,
+      "threshold_tuning": true,
+      "use_smote": true,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 8,
+      "encoding_mode": "compact_ohe",
+      "selection_policy": "composite",
+      "selection_minority_precision_floor": 0.4,
+      "selection_score_weights": {
+        "balanced_accuracy": 0.4,
+        "f1_macro": 0.15,
+        "minority_precision": 0.3,
+        "minority_recall": 0.15
+      },
+      "threshold_objective": "minority_recall_priority",
+      "threshold_minority_precision_floor": 0.35,
+      "threshold_grid_mode": "recall_focused",
+      "focus_top_models_only": true
+    },
+    "effective_execution": {
+      "threshold_tuning": true,
+      "threshold_objective": "minority_recall_priority",
+      "threshold_grid_mode": "recall_focused",
+      "threshold_minority_precision_floor": 0.35,
+      "use_smote": true,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 8,
+      "encoding_mode": "compact_ohe",
+      "selection_policy": "composite",
+      "selection_minority_precision_floor": 0.4,
+      "selection_score_weights": {
+        "balanced_accuracy": 0.4,
+        "f1_macro": 0.15,
+        "minority_precision": 0.3,
+        "minority_recall": 0.15
+      },
+      "focus_top_models_only": true,
+      "use_memory": true,
+      "use_cv": true
+    },
+    "best_model": "SVC_RBF",
+    "balanced_accuracy": 0.8557692307692308,
+    "minority_precision": 0.8571428571428571,
+    "selection_score": 0.8532397267849896,
+    "issues": [
+      "Class imbalance is substantial.",
+      "Model ranking may be unstable across folds."
+    ],
+    "suggestions": [
+      "Dataset is small; interpret perfect or near-perfect scores carefully and prefer simpler, more stable approaches.",
+      "Because the dataset is small, watch for unstable results from a single train/test split.",
+      "High-cardinality features were detected, and compact OHE mitigation was applied.",
+      "Large pre-mitigation OHE risk was detected, but compact OHE was applied to control category expansion.",
+      "Consider class_weight, threshold tuning, SMOTE, or stronger minority-class evaluation.",
+      "The top two models are not clearly separated by paired statistical tests across CV folds.",
+      "Bootstrap confidence interval for fold-wise balanced-accuracy difference is relatively wide, suggesting instability.",
+      "The minority class is substantially harder than the majority class.",
+      "Minority-class precision is higher than recall, suggesting more false negatives.",
+      "False positives exceed false negatives in the binary confusion matrix."
+    ],
+    "recommended_actions": [
+      "enable_imbalance_controls",
+      "switch_to_precision_aware_selection",
+      "focus_top_models",
+      "increase_search_budget",
+      "lower_decision_threshold"
+    ],
+    "replan_recommended": true,
+    "improvement_from_previous_iter": {
+      "balanced_accuracy": -0.008013,
+      "minority_precision": 0.065476,
+      "selection_score": -0.044672
+    },
+    "significant_improvement": false
+  }
+]

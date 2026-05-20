@@ -1,0 +1,65 @@
+{
+  "status": "needs_attention",
+  "best_model": "SVC_RBF",
+  "issues": [
+    "Class imbalance is substantial."
+  ],
+  "suggestions": [
+    "Consider class_weight, threshold tuning, SMOTE, or stronger minority-class evaluation.",
+    "The top two models are not clearly separated by paired statistical tests across CV folds.",
+    "The minority class is substantially harder than the majority class.",
+    "Minority-class precision is higher than recall, suggesting more false negatives.",
+    "False negatives exceed false positives in the binary confusion matrix."
+  ],
+  "recommended_actions": [
+    "enable_imbalance_controls",
+    "switch_to_precision_aware_selection",
+    "lower_decision_threshold",
+    "focus_top_models"
+  ],
+  "replan_recommended": true,
+  "statistical_tests": {
+    "available": true,
+    "best_model": "SVC_RBF",
+    "runner_up_model": "GradientBoosting",
+    "n_folds": 5,
+    "paired_ttest": {
+      "statistic": -0.17647552266005087,
+      "pvalue": 0.8684951587885709
+    },
+    "wilcoxon": {
+      "statistic": 7.0,
+      "pvalue": 1.0
+    },
+    "bootstrap_ci_mean_difference_balanced_accuracy": {
+      "low": -0.025757575757575667,
+      "high": 0.018674843674843688,
+      "mean_difference": -0.002392977392977347
+    }
+  },
+  "per_class_diagnosis": {
+    "available": true,
+    "minority_class": "1",
+    "majority_class": "0",
+    "minority_precision": 0.9428571428571428,
+    "minority_recall": 0.6,
+    "minority_f1": 0.7333333333333333,
+    "majority_precision": 0.9772020725388602,
+    "majority_recall": 0.9978835978835979,
+    "majority_f1": 0.987434554973822,
+    "false_positive_rate": 0.0021164021164021165,
+    "false_negative_rate": 0.4,
+    "false_positive_count": 2,
+    "false_negative_count": 22,
+    "notes": [
+      "False negatives exceed false positives in the binary confusion matrix."
+    ]
+  },
+  "improvement_from_previous_iter": {
+    "balanced_accuracy": -0.09139,
+    "minority_precision": 0.587302,
+    "selection_score": -0.016367
+  },
+  "significant_improvement": false,
+  "diminishing_returns": false
+}

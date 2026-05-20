@@ -1,0 +1,152 @@
+{
+  "shape": {
+    "rows": 508,
+    "cols": 21
+  },
+  "columns": [
+    "company_id",
+    "company_name",
+    "ticker",
+    "country",
+    "region",
+    "sector",
+    "industry",
+    "reporting_year",
+    "scope1_mt_co2e",
+    "scope2_location_mt_co2e",
+    "scope2_market_mt_co2e",
+    "scope3_total_mt_co2e",
+    "scope1_plus_scope2_location_mt",
+    "emissions_intensity_mt_per_musd",
+    "revenue_usd_millions",
+    "reporting_standard",
+    "data_source",
+    "third_party_verified",
+    "net_zero_target_year",
+    "notes",
+    "data_collection_date"
+  ],
+  "missing_pct": {
+    "company_id": 0.0,
+    "company_name": 0.0,
+    "ticker": 0.0,
+    "country": 0.0,
+    "region": 0.0,
+    "sector": 0.0,
+    "industry": 0.0,
+    "reporting_year": 0.0,
+    "scope1_mt_co2e": 0.0,
+    "scope2_location_mt_co2e": 5.51,
+    "scope2_market_mt_co2e": 85.04,
+    "scope3_total_mt_co2e": 95.47,
+    "scope1_plus_scope2_location_mt": 0.0,
+    "emissions_intensity_mt_per_musd": 12.6,
+    "revenue_usd_millions": 12.6,
+    "reporting_standard": 0.0,
+    "data_source": 0.0,
+    "third_party_verified": 0.0,
+    "net_zero_target_year": 11.02,
+    "notes": 75.2,
+    "data_collection_date": 0.0
+  },
+  "target": "third_party_verified",
+  "target_dtype": "bool",
+  "is_classification": true,
+  "n_numeric": 9,
+  "n_categorical": 11,
+  "total_missing_pct": 14.16,
+  "n_classes": 2,
+  "high_cardinality_categoricals": [
+    "company_id",
+    "company_name",
+    "ticker",
+    "industry",
+    "notes"
+  ],
+  "n_high_cardinality_categoricals": 5,
+  "constant_columns": [
+    "data_collection_date"
+  ],
+  "n_constant_columns": 1,
+  "feature_types": {
+    "numeric": [
+      "reporting_year",
+      "scope1_mt_co2e",
+      "scope2_location_mt_co2e",
+      "scope2_market_mt_co2e",
+      "scope3_total_mt_co2e",
+      "scope1_plus_scope2_location_mt",
+      "emissions_intensity_mt_per_musd",
+      "revenue_usd_millions",
+      "net_zero_target_year"
+    ],
+    "categorical": [
+      "company_id",
+      "company_name",
+      "ticker",
+      "country",
+      "region",
+      "sector",
+      "industry",
+      "reporting_standard",
+      "data_source",
+      "notes",
+      "data_collection_date"
+    ]
+  },
+  "n_unique_by_col": {
+    "company_id": 508,
+    "company_name": 508,
+    "ticker": 445,
+    "country": 46,
+    "region": 6,
+    "sector": 12,
+    "industry": 131,
+    "reporting_year": 3,
+    "scope1_mt_co2e": 222,
+    "scope2_location_mt_co2e": 62,
+    "scope2_market_mt_co2e": 26,
+    "scope3_total_mt_co2e": 23,
+    "scope1_plus_scope2_location_mt": 278,
+    "emissions_intensity_mt_per_musd": 360,
+    "revenue_usd_millions": 438,
+    "reporting_standard": 11,
+    "data_source": 28,
+    "third_party_verified": 2,
+    "net_zero_target_year": 14,
+    "notes": 113,
+    "data_collection_date": 1
+  },
+  "estimated_ohe_dim": 1809,
+  "notes": [
+    "Small dataset (<1000 rows): prefer simpler models / guard against overfitting.",
+    "Overall missingness is notable (>10%): review imputation strategy carefully.",
+    "High-cardinality categorical features detected: company_id, company_name, ticker, industry, notes",
+    "Constant/near-constant columns detected: data_collection_date",
+    "Estimated one-hot expansion is large (>100): watch memory usage and overfitting.",
+    "Imbalance detected (ratio >= 3.0): prioritise macro metrics / balanced accuracy.",
+    "Compact OHE mitigation applied: rare categories grouped and category expansion capped.",
+    "Replan: adjusting strategy after reflection."
+  ],
+  "class_counts": {
+    "True": 388,
+    "False": 120
+  },
+  "imbalance_ratio": 3.233,
+  "encoding_strategy": {
+    "compact_ohe_applied": true,
+    "high_cardinality_detected": true,
+    "high_cardinality_columns": [
+      "company_id",
+      "company_name",
+      "industry",
+      "notes",
+      "ticker"
+    ],
+    "estimated_ohe_dim_before": 1809,
+    "handle_unknown": "infrequent_if_exist",
+    "min_frequency": 0.01,
+    "max_categories": 25,
+    "encoding_mode_used": "compact_ohe"
+  }
+}

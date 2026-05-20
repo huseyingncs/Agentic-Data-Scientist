@@ -1,0 +1,185 @@
+[
+  {
+    "iteration": 0,
+    "plan_summary": [
+      "profile_dataset",
+      "build_preprocessor",
+      "select_models",
+      "set_precision_guardrails",
+      "consult_memory_hint",
+      "consider_imbalance_strategy",
+      "tune_hyperparameters",
+      "train_models",
+      "evaluate",
+      "reflect",
+      "write_report"
+    ],
+    "plan_settings": {
+      "memory_mode": "similarity",
+      "memory_confidence": "very_low",
+      "similarity_top_k": 3,
+      "threshold_tuning": true,
+      "threshold_objective": "balanced_accuracy_with_precision_floor",
+      "threshold_grid_mode": "standard",
+      "threshold_minority_precision_floor": 0.35,
+      "use_smote": true,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 5,
+      "encoding_mode": "standard_ohe",
+      "selection_policy": "composite",
+      "selection_minority_precision_floor": 0.35,
+      "selection_score_weights": {
+        "balanced_accuracy": 0.4,
+        "f1_macro": 0.15,
+        "minority_precision": 0.3,
+        "minority_recall": 0.15
+      },
+      "focus_top_models_only": false
+    },
+    "effective_execution": {
+      "threshold_tuning": true,
+      "threshold_objective": "balanced_accuracy_with_precision_floor",
+      "threshold_grid_mode": "standard",
+      "threshold_minority_precision_floor": 0.35,
+      "use_smote": true,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 5,
+      "encoding_mode": "standard_ohe",
+      "selection_policy": "composite",
+      "selection_minority_precision_floor": 0.35,
+      "selection_score_weights": {
+        "balanced_accuracy": 0.4,
+        "f1_macro": 0.15,
+        "minority_precision": 0.3,
+        "minority_recall": 0.15
+      },
+      "focus_top_models_only": false,
+      "use_memory": true,
+      "use_cv": true
+    },
+    "best_model": "DummyMostFrequent",
+    "balanced_accuracy": 0.5,
+    "minority_precision": 0.0,
+    "selection_score": -0.07528242739693614,
+    "issues": [
+      "Best model only 0.000 better than baseline. Weak signal or pipeline issues.",
+      "Macro F1 score is modest (<0.60).",
+      "Class imbalance is substantial.",
+      "Minority-class recall is weak."
+    ],
+    "suggestions": [
+      "Check for target leakage, verify target quality, or improve feature engineering.",
+      "Try different models, tune hyperparameters, or improve preprocessing.",
+      "Consider class_weight, threshold tuning, SMOTE, or stronger minority-class evaluation.",
+      "The top model shows statistically supported superiority over the runner-up across CV folds.",
+      "The minority class appears difficult; consider stronger imbalance handling or threshold adjustment.",
+      "The minority class is substantially harder than the majority class.",
+      "False negatives exceed false positives in the binary confusion matrix.",
+      "Both hold-out and cross-validation balanced accuracy are low, suggesting possible underfitting."
+    ],
+    "recommended_actions": [
+      "enable_imbalance_controls",
+      "switch_to_precision_aware_selection"
+    ],
+    "replan_recommended": true,
+    "improvement_from_previous_iter": null,
+    "significant_improvement": false
+  },
+  {
+    "iteration": 1,
+    "plan_summary": [
+      "profile_dataset",
+      "build_preprocessor",
+      "select_models",
+      "set_precision_guardrails",
+      "consult_memory_hint",
+      "consider_imbalance_strategy",
+      "tune_hyperparameters",
+      "train_models",
+      "evaluate",
+      "reflect",
+      "write_report",
+      "replan_enable_imbalance_controls",
+      "replan_switch_selection_metric",
+      "replan_attempt"
+    ],
+    "plan_settings": {
+      "memory_mode": "similarity",
+      "memory_confidence": "very_low",
+      "similarity_top_k": 3,
+      "threshold_tuning": true,
+      "threshold_objective": "minority_recall_priority",
+      "threshold_grid_mode": "recall_focused",
+      "threshold_minority_precision_floor": 0.35,
+      "use_smote": true,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 5,
+      "encoding_mode": "standard_ohe",
+      "selection_policy": "composite",
+      "selection_minority_precision_floor": 0.4,
+      "selection_score_weights": {
+        "balanced_accuracy": 0.4,
+        "f1_macro": 0.15,
+        "minority_precision": 0.3,
+        "minority_recall": 0.15
+      },
+      "focus_top_models_only": false
+    },
+    "effective_execution": {
+      "threshold_tuning": true,
+      "threshold_objective": "minority_recall_priority",
+      "threshold_grid_mode": "recall_focused",
+      "threshold_minority_precision_floor": 0.35,
+      "use_smote": true,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 5,
+      "encoding_mode": "standard_ohe",
+      "selection_policy": "composite",
+      "selection_minority_precision_floor": 0.4,
+      "selection_score_weights": {
+        "balanced_accuracy": 0.4,
+        "f1_macro": 0.15,
+        "minority_precision": 0.3,
+        "minority_recall": 0.15
+      },
+      "focus_top_models_only": false,
+      "use_memory": true,
+      "use_cv": true
+    },
+    "best_model": "DummyMostFrequent",
+    "balanced_accuracy": 0.5,
+    "minority_precision": 0.0,
+    "selection_score": -0.12528242739693618,
+    "issues": [
+      "Best model only 0.000 better than baseline. Weak signal or pipeline issues.",
+      "Macro F1 score is modest (<0.60).",
+      "Class imbalance is substantial.",
+      "Minority-class recall is weak."
+    ],
+    "suggestions": [
+      "Check for target leakage, verify target quality, or improve feature engineering.",
+      "Try different models, tune hyperparameters, or improve preprocessing.",
+      "Consider class_weight, threshold tuning, SMOTE, or stronger minority-class evaluation.",
+      "The top model shows statistically supported superiority over the runner-up across CV folds.",
+      "The minority class appears difficult; consider stronger imbalance handling or threshold adjustment.",
+      "The minority class is substantially harder than the majority class.",
+      "False negatives exceed false positives in the binary confusion matrix.",
+      "Both hold-out and cross-validation balanced accuracy are low, suggesting possible underfitting."
+    ],
+    "recommended_actions": [
+      "enable_imbalance_controls",
+      "switch_to_precision_aware_selection"
+    ],
+    "replan_recommended": true,
+    "improvement_from_previous_iter": {
+      "balanced_accuracy": 0.0,
+      "minority_precision": 0.0,
+      "selection_score": -0.05
+    },
+    "significant_improvement": false
+  }
+]

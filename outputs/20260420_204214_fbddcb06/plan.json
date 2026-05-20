@@ -1,0 +1,212 @@
+{
+  "steps": [
+    {
+      "name": "profile_dataset",
+      "reason": "Always profile the dataset first.",
+      "enabled": true
+    },
+    {
+      "name": "handle_missing_data",
+      "reason": "Missingness is notable and should be handled carefully.",
+      "enabled": true
+    },
+    {
+      "name": "watch_high_cardinality_categoricals",
+      "reason": "High-cardinality categorical features detected.",
+      "enabled": true
+    },
+    {
+      "name": "watch_large_ohe_expansion",
+      "reason": "Estimated one-hot expansion is large.",
+      "enabled": true
+    },
+    {
+      "name": "review_constant_columns",
+      "reason": "Constant or near-constant columns were detected.",
+      "enabled": true
+    },
+    {
+      "name": "build_preprocessor",
+      "reason": "Use encoding mode: compact_ohe",
+      "enabled": true
+    },
+    {
+      "name": "check_small_dataset_strategy",
+      "reason": "Small dataset detected; prefer stable and simpler approaches.",
+      "enabled": true
+    },
+    {
+      "name": "select_models",
+      "reason": "Select candidate models based on dataset profile.",
+      "enabled": true
+    },
+    {
+      "name": "prioritize_model:SVC_RBF",
+      "reason": "Memory suggests this model worked well on a similar dataset.",
+      "enabled": true
+    },
+    {
+      "name": "consider_imbalance_strategy",
+      "reason": "Class imbalance detected; consider SMOTE / threshold tuning / macro metrics.",
+      "enabled": true
+    },
+    {
+      "name": "tune_hyperparameters",
+      "reason": "Use lightweight search budget n_iter=5.",
+      "enabled": true
+    },
+    {
+      "name": "train_models",
+      "reason": "Train all enabled candidates.",
+      "enabled": true
+    },
+    {
+      "name": "evaluate",
+      "reason": "Evaluate trained models.",
+      "enabled": true
+    },
+    {
+      "name": "reflect",
+      "reason": "Analyze model outcomes and generate suggestions.",
+      "enabled": true
+    },
+    {
+      "name": "write_report",
+      "reason": "Write markdown summary and save artefacts.",
+      "enabled": true
+    },
+    {
+      "name": "replan_enable_imbalance_controls",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_switch_selection_metric",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_focus_top_models",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_attempt",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    }
+  ],
+  "settings": {
+    "memory_mode": "similarity",
+    "similarity_top_k": 3,
+    "threshold_tuning": true,
+    "use_smote": true,
+    "use_tuning": true,
+    "cv_folds": 5,
+    "search_budget_n_iter": 5,
+    "encoding_mode": "compact_ohe",
+    "selection_policy": "composite",
+    "selection_minority_precision_floor": 0.4,
+    "selection_score_weights": {
+      "balanced_accuracy": 0.4,
+      "f1_macro": 0.15,
+      "minority_precision": 0.3,
+      "minority_recall": 0.15
+    },
+    "threshold_objective": "minority_recall_priority",
+    "threshold_minority_precision_floor": 0.35,
+    "threshold_grid_mode": "recall_focused",
+    "focus_top_models_only": true
+  },
+  "summary": [
+    "profile_dataset",
+    "handle_missing_data",
+    "watch_high_cardinality_categoricals",
+    "watch_large_ohe_expansion",
+    "review_constant_columns",
+    "build_preprocessor",
+    "check_small_dataset_strategy",
+    "select_models",
+    "prioritize_model:SVC_RBF",
+    "consider_imbalance_strategy",
+    "tune_hyperparameters",
+    "train_models",
+    "evaluate",
+    "reflect",
+    "write_report",
+    "replan_enable_imbalance_controls",
+    "replan_switch_selection_metric",
+    "replan_focus_top_models",
+    "replan_attempt"
+  ],
+  "effective_execution": {
+    "threshold_tuning": true,
+    "threshold_objective": "minority_recall_priority",
+    "threshold_grid_mode": "recall_focused",
+    "threshold_minority_precision_floor": 0.35,
+    "use_smote": true,
+    "use_tuning": true,
+    "cv_folds": 5,
+    "search_budget_n_iter": 5,
+    "encoding_mode": "compact_ohe",
+    "selection_policy": "composite",
+    "selection_minority_precision_floor": 0.4,
+    "selection_score_weights": {
+      "balanced_accuracy": 0.4,
+      "f1_macro": 0.15,
+      "minority_precision": 0.3,
+      "minority_recall": 0.15
+    },
+    "focus_top_models_only": true,
+    "use_memory": true,
+    "use_cv": true
+  },
+  "memory_context": {
+    "exact_match_found": false,
+    "similar_datasets": [
+      {
+        "fingerprint": "fp_a19eea707fd3",
+        "best_model": "SVC_RBF",
+        "shape": {
+          "rows": 508,
+          "cols": 16
+        },
+        "imbalance_ratio": 3.233,
+        "total_missing_pct": 13.89,
+        "cosine_similarity": 0.963482,
+        "euclidean_distance": 6.808237,
+        "combined_similarity": 0.671088,
+        "memory_confidence": "low"
+      },
+      {
+        "fingerprint": "fp_e78e09a10861",
+        "best_model": "LogisticRegression",
+        "shape": {
+          "rows": 569,
+          "cols": 31
+        },
+        "imbalance_ratio": 1.684,
+        "total_missing_pct": 0.0,
+        "cosine_similarity": 0.459863,
+        "euclidean_distance": 29.17754,
+        "combined_similarity": 0.310509,
+        "memory_confidence": "very_low"
+      },
+      {
+        "fingerprint": "fp_bd5b8633803e",
+        "best_model": "RandomForest",
+        "shape": {
+          "rows": 20,
+          "cols": 6
+        },
+        "imbalance_ratio": 1.0,
+        "total_missing_pct": 0.0,
+        "cosine_similarity": 0.385641,
+        "euclidean_distance": 22.397656,
+        "combined_similarity": 0.265625,
+        "memory_confidence": "very_low"
+      }
+    ]
+  },
+  "replan_history_length": 2
+}

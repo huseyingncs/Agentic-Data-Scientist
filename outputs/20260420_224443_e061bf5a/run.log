@@ -1,0 +1,51 @@
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Run started.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] User threshold_tuning override: None
+[2026-04-20T22:44:43Z] [AgenticDataScientist] User SMOTE override: None
+[2026-04-20T22:44:43Z] [AgenticDataScientist] User tuning override: None
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Memory enabled: True
+[2026-04-20T22:44:43Z] [AgenticDataScientist] CV enabled: True
+[2026-04-20T22:44:43Z] [AgenticDataScientist] USING STRONGEST ORCHESTRATOR VERSION
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Loading dataset: C:/Users/h_gen/Downloads/archive (3)/german_credit.csv
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Loaded 1000 rows × 21 cols
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Step load_data ok in 0.022s.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Step infer_target_column ok in 0.001s.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Inferred target: credit_risk
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Step profile_dataset ok in 0.027s.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Step dataset_fingerprint ok in 0.002s.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Step memory_lookup ok in 0.000s.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Step memory_lookup ok in 0.000s.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Step memory_similarity_lookup ok in 0.000s.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Top similar datasets: [{'fingerprint': 'fp_755babc861ad', 'best_model': 'SVC_RBF', 'shape': {'rows': 1000, 'cols': 12}, 'imbalance_ratio': 1.618, 'total_missing_pct': 1.0, 'cosine_similarity': 0.861822, 'euclidean_distance': 11.358622, 'combined_similarity': 0.588504, 'memory_confidence': 'very_low'}, {'fingerprint': 'fp_e27eda70032c', 'best_model': 'RandomForest', 'shape': {'rows': 508, 'cols': 21}, 'imbalance_ratio': 3.233, 'total_missing_pct': 14.16, 'cosine_similarity': 0.684586, 'euclidean_distance': 17.675863, 'combined_similarity': 0.463722, 'memory_confidence': 'very_low'}, {'fingerprint': 'fp_a19eea707fd3', 'best_model': 'SVC_RBF', 'shape': {'rows': 508, 'cols': 16}, 'imbalance_ratio': 3.233, 'total_missing_pct': 13.89, 'cosine_similarity': 0.561307, 'euclidean_distance': 18.867506, 'combined_similarity': 0.382466, 'memory_confidence': 'very_low'}]
+[2026-04-20T22:44:43Z] [AgenticDataScientist] No memory hit for this dataset fingerprint.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Step create_plan ok in 0.000s.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Plan steps: ['profile_dataset', 'build_preprocessor', 'select_models', 'consult_memory_hint', 'tune_hyperparameters', 'train_models', 'evaluate', 'reflect', 'write_report']
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Plan settings: {'memory_mode': 'similarity', 'memory_confidence': 'very_low', 'similarity_top_k': 3, 'threshold_tuning': True, 'threshold_objective': 'balanced_accuracy', 'threshold_grid_mode': 'standard', 'threshold_minority_precision_floor': None, 'use_smote': False, 'use_tuning': True, 'cv_folds': 5, 'search_budget_n_iter': 5, 'encoding_mode': 'standard_ohe', 'selection_policy': 'composite', 'selection_minority_precision_floor': None, 'selection_score_weights': {'balanced_accuracy': 0.6, 'f1_macro': 0.4, 'minority_precision': 0.0, 'minority_recall': 0.0}, 'focus_top_models_only': False}
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Effective execution flags: threshold_tuning=True, threshold_objective=balanced_accuracy, threshold_grid_mode=standard, threshold_minority_precision_floor=None, use_smote=False, use_tuning=True, cv_folds=5, search_budget_n_iter=5, encoding_mode=standard_ohe, selection_policy=composite, selection_minority_precision_floor=None, focus_top_models_only=False, use_memory=True, use_cv=True
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Step build_preprocessor ok in 0.000s.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Step select_models ok in 0.000s.
+[2026-04-20T22:44:43Z] [AgenticDataScientist] Candidate models: ['DummyMostFrequent', 'LogisticRegression', 'RandomForest', 'GradientBoosting', 'SVC_RBF']
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Step train_models ok in 34.255s.
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Step evaluate ok in 0.218s.
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Step reflect ok in 0.009s.
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Step save_artefacts ok in 0.048s.
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Step write_report ok in 0.002s.
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Step update_memory ok in 0.015s.
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Checking whether replanning is needed...
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Replanning attempt #1...
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Plan settings updated after reflection: {'memory_mode': 'similarity', 'memory_confidence': 'very_low', 'similarity_top_k': 3, 'threshold_tuning': True, 'threshold_objective': 'precision_guarded', 'threshold_grid_mode': 'precision_focused', 'threshold_minority_precision_floor': 0.45, 'use_smote': False, 'use_tuning': True, 'cv_folds': 5, 'search_budget_n_iter': 8, 'encoding_mode': 'standard_ohe', 'selection_policy': 'composite', 'selection_minority_precision_floor': None, 'selection_score_weights': {'balanced_accuracy': 0.6, 'f1_macro': 0.4, 'minority_precision': 0.0, 'minority_recall': 0.0}, 'focus_top_models_only': True}
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Updated plan after replanning: ['profile_dataset', 'build_preprocessor', 'select_models', 'consult_memory_hint', 'tune_hyperparameters', 'train_models', 'evaluate', 'reflect', 'write_report', 'replan_focus_top_models', 'replan_increase_search_budget', 'replan_raise_decision_threshold', 'replan_attempt']
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Updated execution settings after replanning: {'memory_mode': 'similarity', 'memory_confidence': 'very_low', 'similarity_top_k': 3, 'threshold_tuning': True, 'threshold_objective': 'precision_guarded', 'threshold_grid_mode': 'precision_focused', 'threshold_minority_precision_floor': 0.45, 'use_smote': False, 'use_tuning': True, 'cv_folds': 5, 'search_budget_n_iter': 8, 'encoding_mode': 'standard_ohe', 'selection_policy': 'composite', 'selection_minority_precision_floor': None, 'selection_score_weights': {'balanced_accuracy': 0.6, 'f1_macro': 0.4, 'minority_precision': 0.0, 'minority_recall': 0.0}, 'focus_top_models_only': True}
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Effective execution flags: threshold_tuning=True, threshold_objective=precision_guarded, threshold_grid_mode=precision_focused, threshold_minority_precision_floor=0.45, use_smote=False, use_tuning=True, cv_folds=5, search_budget_n_iter=8, encoding_mode=standard_ohe, selection_policy=composite, selection_minority_precision_floor=None, focus_top_models_only=True, use_memory=True, use_cv=True
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Step build_preprocessor ok in 0.000s.
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Step select_models ok in 0.000s.
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Reflection narrowed replan candidate set to 2 model(s).
+[2026-04-20T22:45:18Z] [AgenticDataScientist] Candidate models: ['LogisticRegression', 'GradientBoosting']
+[2026-04-20T22:45:29Z] [AgenticDataScientist] Step train_models ok in 11.475s.
+[2026-04-20T22:45:30Z] [AgenticDataScientist] Step evaluate ok in 0.190s.
+[2026-04-20T22:45:30Z] [AgenticDataScientist] Step reflect ok in 0.009s.
+[2026-04-20T22:45:30Z] [AgenticDataScientist] Step save_artefacts ok in 0.039s.
+[2026-04-20T22:45:30Z] [AgenticDataScientist] Step write_report ok in 0.001s.
+[2026-04-20T22:45:30Z] [AgenticDataScientist] Step update_memory ok in 0.013s.
+[2026-04-20T22:45:30Z] [AgenticDataScientist] Checking whether replanning is needed...
+[2026-04-20T22:45:30Z] [AgenticDataScientist] Diminishing returns detected; stopping replanning.
+[2026-04-20T22:45:30Z] [AgenticDataScientist] Done. Outputs saved to: outputs\20260420_224443_e061bf5a

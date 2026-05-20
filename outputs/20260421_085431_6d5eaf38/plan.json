@@ -1,0 +1,159 @@
+{
+  "steps": [
+    {
+      "name": "profile_dataset",
+      "reason": "Always profile the dataset first.",
+      "enabled": true
+    },
+    {
+      "name": "build_preprocessor",
+      "reason": "Use encoding mode: standard_ohe",
+      "enabled": true
+    },
+    {
+      "name": "select_models",
+      "reason": "Select candidate models based on dataset profile.",
+      "enabled": true
+    },
+    {
+      "name": "consult_memory_hint",
+      "reason": "Similar prior runs were found, but confidence was too low to prioritize any specific model.",
+      "enabled": true
+    },
+    {
+      "name": "tune_hyperparameters",
+      "reason": "Use lightweight search budget n_iter=5.",
+      "enabled": true
+    },
+    {
+      "name": "train_models",
+      "reason": "Train all enabled candidates.",
+      "enabled": true
+    },
+    {
+      "name": "evaluate",
+      "reason": "Evaluate trained models.",
+      "enabled": true
+    },
+    {
+      "name": "reflect",
+      "reason": "Analyze model outcomes and generate suggestions.",
+      "enabled": true
+    },
+    {
+      "name": "write_report",
+      "reason": "Write markdown summary and save artefacts.",
+      "enabled": true
+    },
+    {
+      "name": "replan_attempt",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    }
+  ],
+  "settings": {
+    "memory_mode": "similarity",
+    "memory_confidence": "very_low",
+    "similarity_top_k": 3,
+    "threshold_tuning": true,
+    "threshold_objective": "balanced_accuracy",
+    "threshold_grid_mode": "standard",
+    "threshold_minority_precision_floor": null,
+    "use_smote": false,
+    "use_tuning": true,
+    "cv_folds": 5,
+    "search_budget_n_iter": 5,
+    "encoding_mode": "standard_ohe",
+    "selection_policy": "composite",
+    "selection_minority_precision_floor": null,
+    "selection_score_weights": {
+      "balanced_accuracy": 0.6,
+      "f1_macro": 0.4,
+      "minority_precision": 0.0,
+      "minority_recall": 0.0
+    },
+    "focus_top_models_only": false
+  },
+  "summary": [
+    "profile_dataset",
+    "build_preprocessor",
+    "select_models",
+    "consult_memory_hint",
+    "tune_hyperparameters",
+    "train_models",
+    "evaluate",
+    "reflect",
+    "write_report",
+    "replan_attempt"
+  ],
+  "effective_execution": {
+    "threshold_tuning": true,
+    "threshold_objective": "balanced_accuracy",
+    "threshold_grid_mode": "standard",
+    "threshold_minority_precision_floor": null,
+    "use_smote": false,
+    "use_tuning": true,
+    "cv_folds": 5,
+    "search_budget_n_iter": 5,
+    "encoding_mode": "standard_ohe",
+    "selection_policy": "composite",
+    "selection_minority_precision_floor": null,
+    "selection_score_weights": {
+      "balanced_accuracy": 0.6,
+      "f1_macro": 0.4,
+      "minority_precision": 0.0,
+      "minority_recall": 0.0
+    },
+    "focus_top_models_only": false,
+    "use_memory": true,
+    "use_cv": true
+  },
+  "memory_context": {
+    "exact_match_found": false,
+    "similar_datasets": [
+      {
+        "fingerprint": "fp_755babc861ad",
+        "best_model": "SVC_RBF",
+        "shape": {
+          "rows": 1000,
+          "cols": 12
+        },
+        "imbalance_ratio": 1.618,
+        "total_missing_pct": 1.0,
+        "cosine_similarity": 0.801347,
+        "euclidean_distance": 7.038427,
+        "combined_similarity": 0.564416,
+        "memory_confidence": "very_low"
+      },
+      {
+        "fingerprint": "fp_e78e09a10861",
+        "best_model": "LogisticRegression",
+        "shape": {
+          "rows": 569,
+          "cols": 31
+        },
+        "imbalance_ratio": 1.684,
+        "total_missing_pct": 0.0,
+        "cosine_similarity": 0.653045,
+        "euclidean_distance": 26.095086,
+        "combined_similarity": 0.437397,
+        "memory_confidence": "very_low"
+      },
+      {
+        "fingerprint": "fp_a19eea707fd3",
+        "best_model": "SVC_RBF",
+        "shape": {
+          "rows": 508,
+          "cols": 16
+        },
+        "imbalance_ratio": 3.233,
+        "total_missing_pct": 13.89,
+        "cosine_similarity": 0.545254,
+        "euclidean_distance": 17.291645,
+        "combined_similarity": 0.37355,
+        "memory_confidence": "very_low"
+      }
+    ]
+  },
+  "replan_history_length": 2
+}

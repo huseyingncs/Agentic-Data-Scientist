@@ -1,0 +1,67 @@
+BEST MODEL SUMMARY
+============================================================
+Best model name: RandomForest
+Balanced accuracy: 0.8621794871794872
+Minority precision: 0.9
+Selection score: 0.8795076375236173
+F1 macro: 0.884090909090909
+
+Pipeline object:
+Pipeline(steps=[('preprocess',
+                 ColumnTransformer(transformers=[('num',
+                                                  Pipeline(steps=[('imputer',
+                                                                   SimpleImputer(strategy='median')),
+                                                                  ('scaler',
+                                                                   StandardScaler())]),
+                                                  ['reporting_year',
+                                                   'scope1_mt_co2e',
+                                                   'scope2_location_mt_co2e',
+                                                   'scope2_market_mt_co2e',
+                                                   'scope3_total_mt_co2e',
+                                                   'scope1_plus_scope2_location_mt',
+                                                   'emissions_intensity_mt_per_musd',
+                                                   'revenue_usd_mi...
+                                                                                 min_frequency=0.01,
+                                                                                 sparse_output=False))]),
+                                                  ['company_id', 'company_name',
+                                                   'ticker', 'country',
+                                                   'region', 'sector',
+                                                   'industry',
+                                                   'reporting_standard',
+                                                   'data_source', 'notes',
+                                                   'data_collection_date'])])),
+                ('smote', SMOTE(random_state=42)),
+                ('model',
+                 RandomForestClassifier(class_weight='balanced', max_depth=20,
+                                        min_samples_split=10, n_estimators=200,
+                                        n_jobs=-1, random_state=42))])
+
+Named steps:
+- preprocess: ColumnTransformer(transformers=[('num',
+                                 Pipeline(steps=[('imputer',
+                                                  SimpleImputer(strategy='median')),
+                                                 ('scaler', StandardScaler())]),
+                                 ['reporting_year', 'scope1_mt_co2e',
+                                  'scope2_location_mt_co2e',
+                                  'scope2_market_mt_co2e',
+                                  'scope3_total_mt_co2e',
+                                  'scope1_plus_scope2_location_mt',
+                                  'emissions_intensity_mt_per_musd',
+                                  'revenue_usd_millions',
+                                  'net_zero_target_year']),
+                                ('cat',
+                                 Pipeline(steps=[('imputer',
+                                                  SimpleImputer(strategy='most_frequent')),
+                                                 ('onehot',
+                                                  OneHotEncoder(handle_unknown='infrequent_if_exist',
+                                                                max_categories=25,
+                                                                min_frequency=0.01,
+                                                                sparse_output=False))]),
+                                 ['company_id', 'company_name', 'ticker',
+                                  'country', 'region', 'sector', 'industry',
+                                  'reporting_standard', 'data_source', 'notes',
+                                  'data_collection_date'])])
+- smote: SMOTE(random_state=42)
+- model: RandomForestClassifier(class_weight='balanced', max_depth=20,
+                       min_samples_split=10, n_estimators=200, n_jobs=-1,
+                       random_state=42)

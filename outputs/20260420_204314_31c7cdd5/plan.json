@@ -1,0 +1,188 @@
+{
+  "steps": [
+    {
+      "name": "profile_dataset",
+      "reason": "Always profile the dataset first.",
+      "enabled": true
+    },
+    {
+      "name": "build_preprocessor",
+      "reason": "Use encoding mode: standard_ohe",
+      "enabled": true
+    },
+    {
+      "name": "select_models",
+      "reason": "Select candidate models based on dataset profile.",
+      "enabled": true
+    },
+    {
+      "name": "prioritize_model:SVC_RBF",
+      "reason": "Memory suggests this model worked well previously on the same dataset.",
+      "enabled": true
+    },
+    {
+      "name": "consider_imbalance_strategy",
+      "reason": "Class imbalance detected; consider SMOTE / threshold tuning / macro metrics.",
+      "enabled": true
+    },
+    {
+      "name": "tune_hyperparameters",
+      "reason": "Use lightweight search budget n_iter=5.",
+      "enabled": true
+    },
+    {
+      "name": "train_models",
+      "reason": "Train all enabled candidates.",
+      "enabled": true
+    },
+    {
+      "name": "evaluate",
+      "reason": "Evaluate trained models.",
+      "enabled": true
+    },
+    {
+      "name": "reflect",
+      "reason": "Analyze model outcomes and generate suggestions.",
+      "enabled": true
+    },
+    {
+      "name": "write_report",
+      "reason": "Write markdown summary and save artefacts.",
+      "enabled": true
+    },
+    {
+      "name": "replan_enable_imbalance_controls",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_switch_selection_metric",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_focus_top_models",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_raise_decision_threshold",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    },
+    {
+      "name": "replan_attempt",
+      "reason": "Added after reflection-driven replanning.",
+      "enabled": true
+    }
+  ],
+  "settings": {
+    "memory_mode": "exact",
+    "similarity_top_k": 3,
+    "threshold_tuning": true,
+    "use_smote": true,
+    "use_tuning": true,
+    "cv_folds": 5,
+    "search_budget_n_iter": 5,
+    "encoding_mode": "standard_ohe",
+    "selection_policy": "composite",
+    "selection_minority_precision_floor": 0.4,
+    "selection_score_weights": {
+      "balanced_accuracy": 0.4,
+      "f1_macro": 0.15,
+      "minority_precision": 0.3,
+      "minority_recall": 0.15
+    },
+    "threshold_objective": "precision_guarded",
+    "threshold_minority_precision_floor": 0.45,
+    "threshold_grid_mode": "precision_focused",
+    "focus_top_models_only": true
+  },
+  "summary": [
+    "profile_dataset",
+    "build_preprocessor",
+    "select_models",
+    "prioritize_model:SVC_RBF",
+    "consider_imbalance_strategy",
+    "tune_hyperparameters",
+    "train_models",
+    "evaluate",
+    "reflect",
+    "write_report",
+    "replan_enable_imbalance_controls",
+    "replan_switch_selection_metric",
+    "replan_focus_top_models",
+    "replan_raise_decision_threshold",
+    "replan_attempt"
+  ],
+  "effective_execution": {
+    "threshold_tuning": true,
+    "threshold_objective": "precision_guarded",
+    "threshold_grid_mode": "precision_focused",
+    "threshold_minority_precision_floor": 0.45,
+    "use_smote": true,
+    "use_tuning": true,
+    "cv_folds": 5,
+    "search_budget_n_iter": 5,
+    "encoding_mode": "standard_ohe",
+    "selection_policy": "composite",
+    "selection_minority_precision_floor": 0.4,
+    "selection_score_weights": {
+      "balanced_accuracy": 0.4,
+      "f1_macro": 0.15,
+      "minority_precision": 0.3,
+      "minority_recall": 0.15
+    },
+    "focus_top_models_only": true,
+    "use_memory": true,
+    "use_cv": true
+  },
+  "memory_context": {
+    "exact_match_found": true,
+    "similar_datasets": [
+      {
+        "fingerprint": "fp_e78e09a10861",
+        "best_model": "LogisticRegression",
+        "shape": {
+          "rows": 569,
+          "cols": 31
+        },
+        "imbalance_ratio": 1.684,
+        "total_missing_pct": 0.0,
+        "cosine_similarity": 0.714462,
+        "euclidean_distance": 24.29471,
+        "combined_similarity": 0.478237,
+        "memory_confidence": "very_low"
+      },
+      {
+        "fingerprint": "fp_a19eea707fd3",
+        "best_model": "SVC_RBF",
+        "shape": {
+          "rows": 508,
+          "cols": 16
+        },
+        "imbalance_ratio": 3.233,
+        "total_missing_pct": 13.89,
+        "cosine_similarity": 0.541972,
+        "euclidean_distance": 27.883612,
+        "combined_similarity": 0.364399,
+        "memory_confidence": "very_low"
+      },
+      {
+        "fingerprint": "fp_e27eda70032c",
+        "best_model": "RandomForest",
+        "shape": {
+          "rows": 508,
+          "cols": 21
+        },
+        "imbalance_ratio": 3.233,
+        "total_missing_pct": 14.16,
+        "cosine_similarity": 0.467741,
+        "euclidean_distance": 30.360287,
+        "combined_similarity": 0.315192,
+        "memory_confidence": "very_low"
+      }
+    ]
+  },
+  "replan_history_length": 2
+}

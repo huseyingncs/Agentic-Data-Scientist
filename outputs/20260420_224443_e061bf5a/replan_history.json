@@ -1,0 +1,170 @@
+[
+  {
+    "iteration": 0,
+    "plan_summary": [
+      "profile_dataset",
+      "build_preprocessor",
+      "select_models",
+      "consult_memory_hint",
+      "tune_hyperparameters",
+      "train_models",
+      "evaluate",
+      "reflect",
+      "write_report"
+    ],
+    "plan_settings": {
+      "memory_mode": "similarity",
+      "memory_confidence": "very_low",
+      "similarity_top_k": 3,
+      "threshold_tuning": true,
+      "threshold_objective": "balanced_accuracy",
+      "threshold_grid_mode": "standard",
+      "threshold_minority_precision_floor": null,
+      "use_smote": false,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 5,
+      "encoding_mode": "standard_ohe",
+      "selection_policy": "composite",
+      "selection_minority_precision_floor": null,
+      "selection_score_weights": {
+        "balanced_accuracy": 0.6,
+        "f1_macro": 0.4,
+        "minority_precision": 0.0,
+        "minority_recall": 0.0
+      },
+      "focus_top_models_only": false
+    },
+    "effective_execution": {
+      "threshold_tuning": true,
+      "threshold_objective": "balanced_accuracy",
+      "threshold_grid_mode": "standard",
+      "threshold_minority_precision_floor": null,
+      "use_smote": false,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 5,
+      "encoding_mode": "standard_ohe",
+      "selection_policy": "composite",
+      "selection_minority_precision_floor": null,
+      "selection_score_weights": {
+        "balanced_accuracy": 0.6,
+        "f1_macro": 0.4,
+        "minority_precision": 0.0,
+        "minority_recall": 0.0
+      },
+      "focus_top_models_only": false,
+      "use_memory": true,
+      "use_cv": true
+    },
+    "best_model": "GradientBoosting",
+    "balanced_accuracy": 0.7261904761904763,
+    "minority_precision": 0.5375,
+    "selection_score": 0.6804792327743613,
+    "issues": [
+      "Model ranking may be unstable across folds."
+    ],
+    "suggestions": [
+      "The top two models are not clearly separated by paired statistical tests across CV folds.",
+      "Bootstrap confidence interval for fold-wise balanced-accuracy difference is relatively wide, suggesting instability.",
+      "Minority-class recall is higher than precision, suggesting more false positives.",
+      "False negatives exceed false positives in the binary confusion matrix."
+    ],
+    "recommended_actions": [
+      "focus_top_models",
+      "increase_search_budget",
+      "raise_decision_threshold"
+    ],
+    "replan_recommended": true,
+    "improvement_from_previous_iter": null,
+    "significant_improvement": false
+  },
+  {
+    "iteration": 1,
+    "plan_summary": [
+      "profile_dataset",
+      "build_preprocessor",
+      "select_models",
+      "consult_memory_hint",
+      "tune_hyperparameters",
+      "train_models",
+      "evaluate",
+      "reflect",
+      "write_report",
+      "replan_focus_top_models",
+      "replan_increase_search_budget",
+      "replan_raise_decision_threshold",
+      "replan_attempt"
+    ],
+    "plan_settings": {
+      "memory_mode": "similarity",
+      "memory_confidence": "very_low",
+      "similarity_top_k": 3,
+      "threshold_tuning": true,
+      "threshold_objective": "precision_guarded",
+      "threshold_grid_mode": "precision_focused",
+      "threshold_minority_precision_floor": 0.45,
+      "use_smote": false,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 8,
+      "encoding_mode": "standard_ohe",
+      "selection_policy": "composite",
+      "selection_minority_precision_floor": null,
+      "selection_score_weights": {
+        "balanced_accuracy": 0.6,
+        "f1_macro": 0.4,
+        "minority_precision": 0.0,
+        "minority_recall": 0.0
+      },
+      "focus_top_models_only": true
+    },
+    "effective_execution": {
+      "threshold_tuning": true,
+      "threshold_objective": "precision_guarded",
+      "threshold_grid_mode": "precision_focused",
+      "threshold_minority_precision_floor": 0.45,
+      "use_smote": false,
+      "use_tuning": true,
+      "cv_folds": 5,
+      "search_budget_n_iter": 8,
+      "encoding_mode": "standard_ohe",
+      "selection_policy": "composite",
+      "selection_minority_precision_floor": null,
+      "selection_score_weights": {
+        "balanced_accuracy": 0.6,
+        "f1_macro": 0.4,
+        "minority_precision": 0.0,
+        "minority_recall": 0.0
+      },
+      "focus_top_models_only": true,
+      "use_memory": true,
+      "use_cv": true
+    },
+    "best_model": "GradientBoosting",
+    "balanced_accuracy": 0.7261904761904763,
+    "minority_precision": 0.5375,
+    "selection_score": 0.6804792327743613,
+    "issues": [
+      "Model ranking may be unstable across folds."
+    ],
+    "suggestions": [
+      "The top two models are not clearly separated by paired statistical tests across CV folds.",
+      "Bootstrap confidence interval for fold-wise balanced-accuracy difference is relatively wide, suggesting instability.",
+      "Minority-class recall is higher than precision, suggesting more false positives.",
+      "False negatives exceed false positives in the binary confusion matrix."
+    ],
+    "recommended_actions": [
+      "focus_top_models",
+      "increase_search_budget",
+      "raise_decision_threshold"
+    ],
+    "replan_recommended": true,
+    "improvement_from_previous_iter": {
+      "balanced_accuracy": 0.0,
+      "minority_precision": 0.0,
+      "selection_score": 0.0
+    },
+    "significant_improvement": false
+  }
+]
