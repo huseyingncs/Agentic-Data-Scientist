@@ -1,0 +1,3740 @@
+{
+  "datasets": {
+    "fp_bd5b8633803e": {
+      "meta_feature_vector": {
+        "is_classification": 1.0,
+        "rows_log": 3.044522437723423,
+        "cols_log": 1.9459101490553132,
+        "size_regime": 0.0,
+        "n_numeric_ratio": 0.8,
+        "n_categorical_ratio": 0.19999999999999996,
+        "n_classes": 2.0,
+        "total_missing_pct": 0.0,
+        "imbalance_bucket": 0.0,
+        "imbalance_ratio_capped": 1.0,
+        "estimated_ohe_log": 1.0986122886681098,
+        "n_high_cardinality_categoricals": 0.0,
+        "n_constant_columns": 0.0
+      },
+      "last_seen": "2026-04-20T19:47:18Z",
+      "target": "label",
+      "shape": {
+        "rows": 20,
+        "cols": 6
+      },
+      "n_numeric": 4,
+      "n_categorical": 1,
+      "n_classes": 2,
+      "imbalance_ratio": 1.0,
+      "total_missing_pct": 0.0,
+      "estimated_ohe_dim": 2,
+      "notes": [
+        "Small dataset (<1000 rows): prefer simpler models / guard against overfitting.",
+        "Replan: adjusting strategy after reflection."
+      ],
+      "encoding_strategy": {
+        "compact_ohe_applied": false,
+        "high_cardinality_detected": false,
+        "high_cardinality_columns": [],
+        "estimated_ohe_dim_before": 2,
+        "handle_unknown": "ignore",
+        "min_frequency": null,
+        "max_categories": null,
+        "encoding_mode_used": "standard_ohe"
+      },
+      "best_model": "RandomForest",
+      "best_metrics": {
+        "model": "RandomForest",
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "f1_macro": 0.3333333333333333,
+        "precision_macro": 0.25,
+        "recall_macro": 0.5,
+        "threshold_tuned": true,
+        "threshold_used": 0.2,
+        "threshold_tuning_summary": {
+          "objective": "precision_guarded",
+          "grid_mode": "precision_focused",
+          "minority_precision_floor": 0.45,
+          "best_score": 0.4666666666666666,
+          "best_threshold_metrics": {
+            "balanced_accuracy": 0.5,
+            "f1_macro": 0.3333333333333333,
+            "minority_precision": 0.5,
+            "minority_recall": 1.0,
+            "false_positive_rate": 0.0
+          },
+          "status": "ok"
+        },
+        "threshold_objective": "precision_guarded",
+        "threshold_grid_mode": "precision_focused",
+        "threshold_minority_precision_floor": 0.45,
+        "smote_used": false,
+        "tuning_used": true,
+        "tuning_best_score": 1.0,
+        "tuning_best_params": {
+          "model__n_estimators": 500,
+          "model__min_samples_split": 5,
+          "model__min_samples_leaf": 2,
+          "model__max_depth": null
+        },
+        "search_budget_n_iter": 5,
+        "use_cv": true,
+        "cv_folds_used": 3,
+        "cv_mean_balanced_accuracy": 1.0,
+        "cv_std_balanced_accuracy": 0.0,
+        "cv_mean_f1_macro": 1.0,
+        "cv_std_f1_macro": 0.0,
+        "cv_fold_scores_balanced_accuracy": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "cv_fold_scores_f1_macro": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "bootstrap_balanced_accuracy": {
+          "available": true,
+          "mean": 1.0,
+          "std": 0.0,
+          "standard_error": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "degenerate": true
+        },
+        "bootstrap_f1_macro": {
+          "available": true,
+          "mean": 1.0,
+          "std": 0.0,
+          "standard_error": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "degenerate": true
+        },
+        "uncertainty_summary": {
+          "balanced_accuracy": {
+            "available": true,
+            "mean": 1.0,
+            "std": 0.0,
+            "standard_error": 0.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "degenerate": true
+          },
+          "f1_macro": {
+            "available": true,
+            "mean": 1.0,
+            "std": 0.0,
+            "standard_error": 0.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "degenerate": true
+          }
+        },
+        "execution_status": "ok",
+        "fallback_strategy": null,
+        "minority_class": 0,
+        "majority_class": 0,
+        "minority_precision": 0.5,
+        "minority_recall": 1.0,
+        "minority_f1": 0.6666666666666666,
+        "majority_precision": 0.5,
+        "majority_recall": 1.0,
+        "majority_f1": 0.6666666666666666,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "false_positive_count": 0,
+        "false_negative_count": 0,
+        "binary_confusion_matrix_majority_first": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "selection_score": 1.0,
+        "selection_primary_balanced_accuracy": 1.0,
+        "selection_primary_f1_macro": 1.0,
+        "selection_policy": "balanced_accuracy",
+        "selection_minority_precision_floor": null,
+        "meets_minority_precision_floor": null,
+        "selection_penalty": 0.0
+      },
+      "best_model_artifact": "outputs\\20260420_194622_5e78edcf\\best_model.joblib",
+      "best_model_summary_path": "outputs\\20260420_194622_5e78edcf\\best_model_summary.txt",
+      "replan_history_length": 2,
+      "plan": {
+        "steps": [
+          {
+            "name": "profile_dataset",
+            "reason": "Always profile the dataset first.",
+            "enabled": true
+          },
+          {
+            "name": "build_preprocessor",
+            "reason": "Use encoding mode: standard_ohe",
+            "enabled": true
+          },
+          {
+            "name": "check_small_dataset_strategy",
+            "reason": "Small dataset detected; prefer stable and simpler approaches.",
+            "enabled": true
+          },
+          {
+            "name": "select_models",
+            "reason": "Select candidate models based on dataset profile.",
+            "enabled": true
+          },
+          {
+            "name": "prioritize_model:RandomForest",
+            "reason": "Memory suggests this model worked well previously on the same dataset.",
+            "enabled": true
+          },
+          {
+            "name": "tune_hyperparameters",
+            "reason": "Use lightweight search budget n_iter=5.",
+            "enabled": true
+          },
+          {
+            "name": "train_models",
+            "reason": "Train all enabled candidates.",
+            "enabled": true
+          },
+          {
+            "name": "evaluate",
+            "reason": "Evaluate trained models.",
+            "enabled": true
+          },
+          {
+            "name": "reflect",
+            "reason": "Analyze model outcomes and generate suggestions.",
+            "enabled": true
+          },
+          {
+            "name": "write_report",
+            "reason": "Write markdown summary and save artefacts.",
+            "enabled": true
+          },
+          {
+            "name": "replan_raise_decision_threshold",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_attempt",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          }
+        ],
+        "settings": {
+          "memory_mode": "exact",
+          "similarity_top_k": 0,
+          "threshold_tuning": true,
+          "use_smote": false,
+          "use_tuning": true,
+          "cv_folds": 3,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "standard_ohe",
+          "threshold_objective": "precision_guarded",
+          "threshold_minority_precision_floor": 0.45,
+          "threshold_grid_mode": "precision_focused"
+        },
+        "summary": [
+          "profile_dataset",
+          "build_preprocessor",
+          "check_small_dataset_strategy",
+          "select_models",
+          "prioritize_model:RandomForest",
+          "tune_hyperparameters",
+          "train_models",
+          "evaluate",
+          "reflect",
+          "write_report",
+          "replan_raise_decision_threshold",
+          "replan_attempt"
+        ],
+        "effective_execution": {
+          "threshold_tuning": true,
+          "threshold_objective": "precision_guarded",
+          "threshold_grid_mode": "precision_focused",
+          "threshold_minority_precision_floor": 0.45,
+          "use_smote": false,
+          "use_tuning": true,
+          "cv_folds": 3,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "balanced_accuracy",
+          "selection_minority_precision_floor": null,
+          "selection_score_weights": {},
+          "focus_top_models_only": false,
+          "use_memory": true,
+          "use_cv": true
+        },
+        "memory_context": {
+          "exact_match_found": true,
+          "similar_datasets": []
+        },
+        "replan_history_length": 2
+      },
+      "plan_settings": {
+        "memory_mode": "exact",
+        "similarity_top_k": 0,
+        "threshold_tuning": true,
+        "use_smote": false,
+        "use_tuning": true,
+        "cv_folds": 3,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "standard_ohe",
+        "threshold_objective": "precision_guarded",
+        "threshold_minority_precision_floor": 0.45,
+        "threshold_grid_mode": "precision_focused"
+      },
+      "effective_execution": {
+        "threshold_tuning": true,
+        "threshold_objective": "precision_guarded",
+        "threshold_grid_mode": "precision_focused",
+        "threshold_minority_precision_floor": 0.45,
+        "use_smote": false,
+        "use_tuning": true,
+        "cv_folds": 3,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "balanced_accuracy",
+        "selection_minority_precision_floor": null,
+        "selection_score_weights": {},
+        "focus_top_models_only": false,
+        "use_memory": true,
+        "use_cv": true
+      },
+      "fingerprint": "fp_bd5b8633803e",
+      "is_classification": true
+    },
+    "fp_121e0131d9bf": {
+      "meta_feature_vector": {
+        "rows_log": 8.517393171418904,
+        "cols_log": 3.091042453358316,
+        "n_numeric": 20.0,
+        "n_categorical": 0.0,
+        "n_classes": 2.0,
+        "total_missing_pct": 0.0,
+        "imbalance_ratio": 17.182,
+        "estimated_ohe_log": 0.0,
+        "is_classification": 1.0,
+        "size_regime": 2.0,
+        "n_numeric_ratio": 1.0,
+        "n_categorical_ratio": 0.0,
+        "imbalance_bucket": 3.0,
+        "imbalance_ratio_capped": 17.182,
+        "n_high_cardinality_categoricals": 0.0,
+        "n_constant_columns": 0.0
+      },
+      "last_seen": "2026-04-20T20:52:48Z",
+      "target": "label",
+      "shape": {
+        "rows": 5000,
+        "cols": 21
+      },
+      "n_numeric": 20,
+      "n_categorical": 0,
+      "n_classes": 2,
+      "imbalance_ratio": 17.182,
+      "total_missing_pct": 0.0,
+      "estimated_ohe_dim": 0,
+      "notes": [
+        "Imbalance detected (ratio >= 3.0): prioritise macro metrics / balanced accuracy.",
+        "Replan: adjusting strategy after reflection."
+      ],
+      "encoding_strategy": {
+        "compact_ohe_applied": false,
+        "high_cardinality_detected": false,
+        "high_cardinality_columns": [],
+        "estimated_ohe_dim_before": 0,
+        "handle_unknown": "ignore",
+        "min_frequency": null,
+        "max_categories": null,
+        "encoding_mode_used": "standard_ohe"
+      },
+      "best_model": "SVC_RBF",
+      "best_metrics": {
+        "model": "SVC_RBF",
+        "accuracy": 0.976,
+        "balanced_accuracy": 0.798941798941799,
+        "f1_macro": 0.8603839441535777,
+        "precision_macro": 0.9600296076980015,
+        "recall_macro": 0.798941798941799,
+        "threshold_tuned": true,
+        "threshold_used": 0.95,
+        "threshold_tuning_summary": {
+          "objective": "precision_guarded",
+          "grid_mode": "precision_focused",
+          "minority_precision_floor": 0.45,
+          "best_score": 0.817677502409998,
+          "best_threshold_metrics": {
+            "balanced_accuracy": 0.7827681577681578,
+            "f1_macro": 0.8452454425703995,
+            "minority_precision": 0.9259259259259259,
+            "minority_recall": 0.5681818181818182,
+            "false_positive_rate": 0.0026455026455026454
+          },
+          "status": "ok"
+        },
+        "threshold_objective": "precision_guarded",
+        "threshold_grid_mode": "precision_focused",
+        "threshold_minority_precision_floor": 0.45,
+        "smote_used": true,
+        "tuning_used": true,
+        "tuning_best_score": 0.8294823198932789,
+        "tuning_best_params": {
+          "model__gamma": 0.01,
+          "model__C": 10.0
+        },
+        "search_budget_n_iter": 5,
+        "use_cv": true,
+        "cv_folds_used": 5,
+        "cv_mean_balanced_accuracy": 0.8420514670514672,
+        "cv_std_balanced_accuracy": 0.03322900535386952,
+        "cv_mean_f1_macro": 0.7893340617318108,
+        "cv_std_f1_macro": 0.028571723210013285,
+        "cv_fold_scores_balanced_accuracy": [
+          0.8391654641654642,
+          0.8912337662337663,
+          0.8497474747474747,
+          0.8431337181337182,
+          0.786976911976912
+        ],
+        "cv_fold_scores_f1_macro": [
+          0.7667097142789128,
+          0.8247272317544179,
+          0.8189188633043192,
+          0.7846648847268561,
+          0.7516496145945482
+        ],
+        "bootstrap_balanced_accuracy": {
+          "available": true,
+          "mean": 0.8420514670514672,
+          "std": 0.03322900535386952,
+          "standard_error": 0.014649707614196294,
+          "ci_low": 0.8107623857623857,
+          "ci_high": 0.8712000962000962,
+          "degenerate": false
+        },
+        "bootstrap_f1_macro": {
+          "available": true,
+          "mean": 0.7893340617318108,
+          "std": 0.028571723210013285,
+          "standard_error": 0.012836881827653484,
+          "ci_low": 0.7642767084947557,
+          "ci_high": 0.8155530886588856,
+          "degenerate": false
+        },
+        "uncertainty_summary": {
+          "balanced_accuracy": {
+            "available": true,
+            "mean": 0.8420514670514672,
+            "std": 0.03322900535386952,
+            "standard_error": 0.014649707614196294,
+            "ci_low": 0.8107623857623857,
+            "ci_high": 0.8712000962000962,
+            "degenerate": false
+          },
+          "f1_macro": {
+            "available": true,
+            "mean": 0.7893340617318108,
+            "std": 0.028571723210013285,
+            "standard_error": 0.012836881827653484,
+            "ci_low": 0.7642767084947557,
+            "ci_high": 0.8155530886588856,
+            "degenerate": false
+          }
+        },
+        "execution_status": "ok",
+        "fallback_strategy": null,
+        "minority_class": 1,
+        "majority_class": 0,
+        "minority_precision": 0.9428571428571428,
+        "minority_recall": 0.6,
+        "minority_f1": 0.7333333333333334,
+        "majority_precision": 0.9772020725388602,
+        "majority_recall": 0.9978835978835979,
+        "majority_f1": 0.987434554973822,
+        "false_positive_rate": 0.0021164021164021165,
+        "false_negative_rate": 0.4,
+        "false_positive_count": 2,
+        "false_negative_count": 22,
+        "binary_confusion_matrix_majority_first": [
+          [
+            943,
+            2
+          ],
+          [
+            22,
+            33
+          ]
+        ],
+        "selection_score": 0.8280778389375013,
+        "selection_primary_balanced_accuracy": 0.8420514670514672,
+        "selection_primary_f1_macro": 0.7893340617318108,
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "meets_minority_precision_floor": true,
+        "selection_penalty": 0.0
+      },
+      "best_model_artifact": "outputs\\20260420_204314_31c7cdd5\\best_model.joblib",
+      "best_model_summary_path": "outputs\\20260420_204314_31c7cdd5\\best_model_summary.txt",
+      "replan_history_length": 2,
+      "plan": {
+        "steps": [
+          {
+            "name": "profile_dataset",
+            "reason": "Always profile the dataset first.",
+            "enabled": true
+          },
+          {
+            "name": "build_preprocessor",
+            "reason": "Use encoding mode: standard_ohe",
+            "enabled": true
+          },
+          {
+            "name": "select_models",
+            "reason": "Select candidate models based on dataset profile.",
+            "enabled": true
+          },
+          {
+            "name": "prioritize_model:SVC_RBF",
+            "reason": "Memory suggests this model worked well previously on the same dataset.",
+            "enabled": true
+          },
+          {
+            "name": "consider_imbalance_strategy",
+            "reason": "Class imbalance detected; consider SMOTE / threshold tuning / macro metrics.",
+            "enabled": true
+          },
+          {
+            "name": "tune_hyperparameters",
+            "reason": "Use lightweight search budget n_iter=5.",
+            "enabled": true
+          },
+          {
+            "name": "train_models",
+            "reason": "Train all enabled candidates.",
+            "enabled": true
+          },
+          {
+            "name": "evaluate",
+            "reason": "Evaluate trained models.",
+            "enabled": true
+          },
+          {
+            "name": "reflect",
+            "reason": "Analyze model outcomes and generate suggestions.",
+            "enabled": true
+          },
+          {
+            "name": "write_report",
+            "reason": "Write markdown summary and save artefacts.",
+            "enabled": true
+          },
+          {
+            "name": "replan_enable_imbalance_controls",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_switch_selection_metric",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_focus_top_models",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_raise_decision_threshold",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_attempt",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          }
+        ],
+        "settings": {
+          "memory_mode": "exact",
+          "similarity_top_k": 3,
+          "threshold_tuning": true,
+          "use_smote": true,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": 0.4,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.4,
+            "f1_macro": 0.15,
+            "minority_precision": 0.3,
+            "minority_recall": 0.15
+          },
+          "threshold_objective": "precision_guarded",
+          "threshold_minority_precision_floor": 0.45,
+          "threshold_grid_mode": "precision_focused",
+          "focus_top_models_only": true
+        },
+        "summary": [
+          "profile_dataset",
+          "build_preprocessor",
+          "select_models",
+          "prioritize_model:SVC_RBF",
+          "consider_imbalance_strategy",
+          "tune_hyperparameters",
+          "train_models",
+          "evaluate",
+          "reflect",
+          "write_report",
+          "replan_enable_imbalance_controls",
+          "replan_switch_selection_metric",
+          "replan_focus_top_models",
+          "replan_raise_decision_threshold",
+          "replan_attempt"
+        ],
+        "effective_execution": {
+          "threshold_tuning": true,
+          "threshold_objective": "precision_guarded",
+          "threshold_grid_mode": "precision_focused",
+          "threshold_minority_precision_floor": 0.45,
+          "use_smote": true,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": 0.4,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.4,
+            "f1_macro": 0.15,
+            "minority_precision": 0.3,
+            "minority_recall": 0.15
+          },
+          "focus_top_models_only": true,
+          "use_memory": true,
+          "use_cv": true
+        },
+        "memory_context": {
+          "exact_match_found": true,
+          "similar_datasets": [
+            {
+              "fingerprint": "fp_e78e09a10861",
+              "best_model": "LogisticRegression",
+              "shape": {
+                "rows": 569,
+                "cols": 31
+              },
+              "imbalance_ratio": 1.684,
+              "total_missing_pct": 0.0,
+              "cosine_similarity": 0.714462,
+              "euclidean_distance": 24.29471,
+              "combined_similarity": 0.478237,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_a19eea707fd3",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 508,
+                "cols": 16
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 13.89,
+              "cosine_similarity": 0.541972,
+              "euclidean_distance": 27.883612,
+              "combined_similarity": 0.364399,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_e27eda70032c",
+              "best_model": "RandomForest",
+              "shape": {
+                "rows": 508,
+                "cols": 21
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 14.16,
+              "cosine_similarity": 0.467741,
+              "euclidean_distance": 30.360287,
+              "combined_similarity": 0.315192,
+              "memory_confidence": "very_low"
+            }
+          ]
+        },
+        "replan_history_length": 2
+      },
+      "plan_settings": {
+        "memory_mode": "exact",
+        "similarity_top_k": 3,
+        "threshold_tuning": true,
+        "use_smote": true,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.4,
+          "f1_macro": 0.15,
+          "minority_precision": 0.3,
+          "minority_recall": 0.15
+        },
+        "threshold_objective": "precision_guarded",
+        "threshold_minority_precision_floor": 0.45,
+        "threshold_grid_mode": "precision_focused",
+        "focus_top_models_only": true
+      },
+      "effective_execution": {
+        "threshold_tuning": true,
+        "threshold_objective": "precision_guarded",
+        "threshold_grid_mode": "precision_focused",
+        "threshold_minority_precision_floor": 0.45,
+        "use_smote": true,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.4,
+          "f1_macro": 0.15,
+          "minority_precision": 0.3,
+          "minority_recall": 0.15
+        },
+        "focus_top_models_only": true,
+        "use_memory": true,
+        "use_cv": true
+      },
+      "fingerprint": "fp_121e0131d9bf",
+      "is_classification": true,
+      "numeric_fraction": 1.0,
+      "categorical_fraction": 0.0,
+      "memory_summary": "best_model=SVC_RBF; balanced_accuracy=0.8638287638287638; minority_precision=0.5526315789473685; selection_score=0.7250247571843939"
+    },
+    "fp_a19eea707fd3": {
+      "meta_feature_vector": {
+        "rows_log": 6.2324480165505225,
+        "cols_log": 2.833213344056216,
+        "n_numeric": 9.0,
+        "n_categorical": 6.0,
+        "n_classes": 2.0,
+        "total_missing_pct": 13.89,
+        "imbalance_ratio": 3.233,
+        "estimated_ohe_log": 5.459585514144159,
+        "is_classification": 1.0,
+        "size_regime": 1.0,
+        "n_numeric_ratio": 0.6,
+        "n_categorical_ratio": 0.4,
+        "imbalance_bucket": 2.0,
+        "imbalance_ratio_capped": 3.233,
+        "n_high_cardinality_categoricals": 1.0,
+        "n_constant_columns": 0.0
+      },
+      "last_seen": "2026-04-20T21:21:53Z",
+      "target": "third_party_verified",
+      "shape": {
+        "rows": 508,
+        "cols": 16
+      },
+      "is_classification": true,
+      "n_numeric": 9,
+      "n_categorical": 6,
+      "n_classes": 2,
+      "imbalance_ratio": 3.233,
+      "total_missing_pct": 13.89,
+      "estimated_ohe_dim": 234,
+      "notes": [
+        "Small dataset (<1000 rows): prefer simpler models / guard against overfitting.",
+        "Overall missingness is notable (>10%): review imputation strategy carefully.",
+        "High-cardinality categorical features detected: industry",
+        "Estimated one-hot expansion is large (>100): watch memory usage and overfitting.",
+        "Imbalance detected (ratio >= 3.0): prioritise macro metrics / balanced accuracy.",
+        "Compact OHE mitigation applied: rare categories grouped and category expansion capped.",
+        "Replan: adjusting strategy after reflection."
+      ],
+      "encoding_strategy": {
+        "compact_ohe_applied": true,
+        "high_cardinality_detected": true,
+        "high_cardinality_columns": [
+          "industry"
+        ],
+        "estimated_ohe_dim_before": 234,
+        "handle_unknown": "infrequent_if_exist",
+        "min_frequency": 0.01,
+        "max_categories": 50,
+        "encoding_mode_used": "compact_ohe"
+      },
+      "best_model": "SVC_RBF",
+      "best_metrics": {
+        "model": "SVC_RBF",
+        "accuracy": 0.9117647058823529,
+        "balanced_accuracy": 0.8557692307692308,
+        "f1_macro": 0.8716981132075472,
+        "precision_macro": 0.8915343915343915,
+        "recall_macro": 0.8557692307692308,
+        "threshold_tuned": true,
+        "threshold_used": 0.35,
+        "threshold_tuning_summary": {
+          "objective": "minority_recall_priority",
+          "grid_mode": "recall_focused",
+          "minority_precision_floor": 0.35,
+          "best_score": 0.8648127510021419,
+          "best_threshold_metrics": {
+            "balanced_accuracy": 0.9051796157059315,
+            "f1_macro": 0.9127473930623538,
+            "minority_precision": 0.8888888888888888,
+            "minority_recall": 0.8421052631578947,
+            "false_positive_rate": 0.031746031746031744
+          },
+          "status": "ok"
+        },
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.35,
+        "smote_used": true,
+        "tuning_used": true,
+        "tuning_best_score": 0.9056470936021906,
+        "tuning_best_params": {
+          "model__gamma": 0.01,
+          "model__C": 1.0
+        },
+        "search_budget_n_iter": 8,
+        "use_cv": true,
+        "cv_folds_used": 5,
+        "cv_mean_balanced_accuracy": 0.884346349745331,
+        "cv_std_balanced_accuracy": 0.05590323279314704,
+        "cv_mean_f1_macro": 0.865722198293334,
+        "cv_std_f1_macro": 0.04449399385225059,
+        "cv_fold_scores_balanced_accuracy": [
+          0.8016129032258064,
+          0.949490662139219,
+          0.8544142614601018,
+          0.9435483870967742,
+          0.8726655348047538
+        ],
+        "cv_fold_scores_f1_macro": [
+          0.8016129032258064,
+          0.9336065573770491,
+          0.8480300187617261,
+          0.8923076923076922,
+          0.8530538197943963
+        ],
+        "bootstrap_balanced_accuracy": {
+          "available": true,
+          "mean": 0.884346349745331,
+          "std": 0.05590323279314704,
+          "standard_error": 0.02509056846201781,
+          "ci_low": 0.836943972835314,
+          "ci_high": 0.9317487266553479,
+          "degenerate": false
+        },
+        "bootstrap_f1_macro": {
+          "available": true,
+          "mean": 0.865722198293334,
+          "std": 0.04449399385225059,
+          "standard_error": 0.01982762310707747,
+          "ci_low": 0.8300400443559016,
+          "ci_high": 0.9082314766401132,
+          "degenerate": false
+        },
+        "uncertainty_summary": {
+          "balanced_accuracy": {
+            "available": true,
+            "mean": 0.884346349745331,
+            "std": 0.05590323279314704,
+            "standard_error": 0.02509056846201781,
+            "ci_low": 0.836943972835314,
+            "ci_high": 0.9317487266553479,
+            "degenerate": false
+          },
+          "f1_macro": {
+            "available": true,
+            "mean": 0.865722198293334,
+            "std": 0.04449399385225059,
+            "standard_error": 0.01982762310707747,
+            "ci_low": 0.8300400443559016,
+            "ci_high": 0.9082314766401132,
+            "degenerate": false
+          }
+        },
+        "execution_status": "ok",
+        "fallback_strategy": null,
+        "minority_class": false,
+        "majority_class": true,
+        "minority_precision": 0.8571428571428571,
+        "minority_recall": 0.75,
+        "minority_f1": 0.7999999999999999,
+        "majority_precision": 0.9259259259259259,
+        "majority_recall": 0.9615384615384616,
+        "majority_f1": 0.9433962264150944,
+        "false_positive_rate": 0.038461538461538464,
+        "false_negative_rate": 0.25,
+        "false_positive_count": 3,
+        "false_negative_count": 6,
+        "binary_confusion_matrix_majority_first": [
+          [
+            75,
+            3
+          ],
+          [
+            6,
+            18
+          ]
+        ],
+        "selection_score": 0.8532397267849896,
+        "selection_primary_balanced_accuracy": 0.884346349745331,
+        "selection_primary_f1_macro": 0.865722198293334,
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "meets_minority_precision_floor": true,
+        "selection_penalty": 0.0
+      },
+      "best_model_artifact": "outputs\\20260420_212030_500fff02\\best_model.joblib",
+      "best_model_summary_path": "outputs\\20260420_212030_500fff02\\best_model_summary.txt",
+      "replan_history_length": 2,
+      "plan": {
+        "steps": [
+          {
+            "name": "profile_dataset",
+            "reason": "Always profile the dataset first.",
+            "enabled": true
+          },
+          {
+            "name": "handle_missing_data",
+            "reason": "Missingness is notable and should be handled carefully.",
+            "enabled": true
+          },
+          {
+            "name": "watch_high_cardinality_categoricals",
+            "reason": "High-cardinality categorical features detected.",
+            "enabled": true
+          },
+          {
+            "name": "watch_large_ohe_expansion",
+            "reason": "Estimated one-hot expansion is large.",
+            "enabled": true
+          },
+          {
+            "name": "build_preprocessor",
+            "reason": "Use encoding mode: compact_ohe",
+            "enabled": true
+          },
+          {
+            "name": "check_small_dataset_strategy",
+            "reason": "Small dataset detected; prefer stable and simpler approaches.",
+            "enabled": true
+          },
+          {
+            "name": "select_models",
+            "reason": "Select candidate models based on dataset profile.",
+            "enabled": true
+          },
+          {
+            "name": "set_precision_guardrails",
+            "reason": "Use minority-precision-aware ranking and constrained threshold tuning.",
+            "enabled": true
+          },
+          {
+            "name": "prioritize_model:SVC_RBF",
+            "reason": "Memory strongly suggests this model worked well previously on the same dataset.",
+            "enabled": true
+          },
+          {
+            "name": "consider_imbalance_strategy",
+            "reason": "Class imbalance detected; consider SMOTE, threshold tuning, and precision-aware ranking.",
+            "enabled": true
+          },
+          {
+            "name": "tune_hyperparameters",
+            "reason": "Use lightweight search budget n_iter=5.",
+            "enabled": true
+          },
+          {
+            "name": "train_models",
+            "reason": "Train all enabled candidates.",
+            "enabled": true
+          },
+          {
+            "name": "evaluate",
+            "reason": "Evaluate trained models.",
+            "enabled": true
+          },
+          {
+            "name": "reflect",
+            "reason": "Analyze model outcomes and generate suggestions.",
+            "enabled": true
+          },
+          {
+            "name": "write_report",
+            "reason": "Write markdown summary and save artefacts.",
+            "enabled": true
+          },
+          {
+            "name": "replan_enable_imbalance_controls",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_switch_selection_metric",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_focus_top_models",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_increase_search_budget",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_attempt",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          }
+        ],
+        "settings": {
+          "memory_mode": "exact",
+          "memory_confidence": "high",
+          "similarity_top_k": 3,
+          "threshold_tuning": true,
+          "threshold_objective": "minority_recall_priority",
+          "threshold_grid_mode": "recall_focused",
+          "threshold_minority_precision_floor": 0.35,
+          "use_smote": true,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 8,
+          "encoding_mode": "compact_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": 0.4,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.4,
+            "f1_macro": 0.15,
+            "minority_precision": 0.3,
+            "minority_recall": 0.15
+          },
+          "focus_top_models_only": true
+        },
+        "summary": [
+          "profile_dataset",
+          "handle_missing_data",
+          "watch_high_cardinality_categoricals",
+          "watch_large_ohe_expansion",
+          "build_preprocessor",
+          "check_small_dataset_strategy",
+          "select_models",
+          "set_precision_guardrails",
+          "prioritize_model:SVC_RBF",
+          "consider_imbalance_strategy",
+          "tune_hyperparameters",
+          "train_models",
+          "evaluate",
+          "reflect",
+          "write_report",
+          "replan_enable_imbalance_controls",
+          "replan_switch_selection_metric",
+          "replan_focus_top_models",
+          "replan_increase_search_budget",
+          "replan_attempt"
+        ],
+        "effective_execution": {
+          "threshold_tuning": true,
+          "threshold_objective": "minority_recall_priority",
+          "threshold_grid_mode": "recall_focused",
+          "threshold_minority_precision_floor": 0.35,
+          "use_smote": true,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 8,
+          "encoding_mode": "compact_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": 0.4,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.4,
+            "f1_macro": 0.15,
+            "minority_precision": 0.3,
+            "minority_recall": 0.15
+          },
+          "focus_top_models_only": true,
+          "use_memory": true,
+          "use_cv": true
+        },
+        "memory_context": {
+          "exact_match_found": true,
+          "similar_datasets": [
+            {
+              "fingerprint": "fp_e27eda70032c",
+              "best_model": "RandomForest",
+              "shape": {
+                "rows": 508,
+                "cols": 21
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 14.16,
+              "cosine_similarity": 0.963482,
+              "euclidean_distance": 6.808237,
+              "combined_similarity": 0.671088,
+              "memory_confidence": "low"
+            },
+            {
+              "fingerprint": "fp_121e0131d9bf",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 5000,
+                "cols": 21
+              },
+              "imbalance_ratio": 17.182,
+              "total_missing_pct": 0.0,
+              "cosine_similarity": 0.541972,
+              "euclidean_distance": 27.883612,
+              "combined_similarity": 0.364399,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_e78e09a10861",
+              "best_model": "LogisticRegression",
+              "shape": {
+                "rows": 569,
+                "cols": 31
+              },
+              "imbalance_ratio": 1.684,
+              "total_missing_pct": 0.0,
+              "cosine_similarity": 0.532616,
+              "euclidean_distance": 26.594565,
+              "combined_similarity": 0.358884,
+              "memory_confidence": "very_low"
+            }
+          ]
+        },
+        "replan_history_length": 2
+      },
+      "plan_settings": {
+        "memory_mode": "exact",
+        "memory_confidence": "high",
+        "similarity_top_k": 3,
+        "threshold_tuning": true,
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.35,
+        "use_smote": true,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 8,
+        "encoding_mode": "compact_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.4,
+          "f1_macro": 0.15,
+          "minority_precision": 0.3,
+          "minority_recall": 0.15
+        },
+        "focus_top_models_only": true
+      },
+      "effective_execution": {
+        "threshold_tuning": true,
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.35,
+        "use_smote": true,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 8,
+        "encoding_mode": "compact_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.4,
+          "f1_macro": 0.15,
+          "minority_precision": 0.3,
+          "minority_recall": 0.15
+        },
+        "focus_top_models_only": true,
+        "use_memory": true,
+        "use_cv": true
+      },
+      "fingerprint": "fp_a19eea707fd3"
+    },
+    "fp_e78e09a10861": {
+      "meta_feature_vector": {
+        "rows_log": 6.345636360828596,
+        "cols_log": 3.4657359027997265,
+        "n_numeric": 30.0,
+        "n_categorical": 0.0,
+        "n_classes": 2.0,
+        "total_missing_pct": 0.0,
+        "imbalance_ratio": 1.684,
+        "estimated_ohe_log": 0.0,
+        "is_classification": 1.0,
+        "size_regime": 1.0,
+        "n_numeric_ratio": 1.0,
+        "n_categorical_ratio": 0.0,
+        "imbalance_bucket": 1.0,
+        "imbalance_ratio_capped": 1.684,
+        "n_high_cardinality_categoricals": 0.0,
+        "n_constant_columns": 0.0
+      },
+      "last_seen": "2026-04-20T20:41:09Z",
+      "target": "label",
+      "shape": {
+        "rows": 569,
+        "cols": 31
+      },
+      "is_classification": true,
+      "n_numeric": 30,
+      "n_categorical": 0,
+      "n_classes": 2,
+      "imbalance_ratio": 1.684,
+      "total_missing_pct": 0.0,
+      "estimated_ohe_dim": 0,
+      "notes": [
+        "Small dataset (<1000 rows): prefer simpler models / guard against overfitting.",
+        "Replan: adjusting strategy after reflection."
+      ],
+      "encoding_strategy": {
+        "compact_ohe_applied": false,
+        "high_cardinality_detected": false,
+        "high_cardinality_columns": [],
+        "estimated_ohe_dim_before": 0,
+        "handle_unknown": "ignore",
+        "min_frequency": null,
+        "max_categories": null,
+        "encoding_mode_used": "standard_ohe"
+      },
+      "best_model": "LogisticRegression",
+      "best_metrics": {
+        "model": "LogisticRegression",
+        "accuracy": 0.9736842105263158,
+        "balanced_accuracy": 0.9692460317460317,
+        "f1_macro": 0.9715828832571666,
+        "precision_macro": 0.9741062479117941,
+        "recall_macro": 0.9692460317460317,
+        "threshold_tuned": true,
+        "threshold_used": 0.5,
+        "threshold_tuning_summary": {
+          "objective": "precision_guarded",
+          "grid_mode": "precision_focused",
+          "minority_precision_floor": 0.45,
+          "best_score": 0.9799757206958019,
+          "best_threshold_metrics": {
+            "balanced_accuracy": 0.9705882352941176,
+            "f1_macro": 0.9762277951933125,
+            "minority_precision": 1.0,
+            "minority_recall": 0.9411764705882353,
+            "false_positive_rate": 0.0
+          },
+          "status": "ok"
+        },
+        "threshold_objective": "precision_guarded",
+        "threshold_grid_mode": "precision_focused",
+        "threshold_minority_precision_floor": 0.45,
+        "smote_used": false,
+        "tuning_used": true,
+        "tuning_best_score": 0.9748015873015872,
+        "tuning_best_params": {
+          "model__solver": "lbfgs",
+          "model__C": 0.1
+        },
+        "search_budget_n_iter": 5,
+        "use_cv": true,
+        "cv_folds_used": 5,
+        "cv_mean_balanced_accuracy": 0.9776573787409701,
+        "cv_std_balanced_accuracy": 0.0066011180690134135,
+        "cv_mean_f1_macro": 0.9810713505801762,
+        "cv_std_f1_macro": 0.005812928373850702,
+        "cv_fold_scores_balanced_accuracy": [
+          0.9705882352941176,
+          0.9765221878224974,
+          0.9852941176470589,
+          0.9705882352941176,
+          0.9852941176470589
+        ],
+        "cv_fold_scores_f1_macro": [
+          0.9762277951933125,
+          0.9765221878224974,
+          0.9881894873458793,
+          0.9762277951933125,
+          0.9881894873458793
+        ],
+        "bootstrap_balanced_accuracy": {
+          "available": true,
+          "mean": 0.9776573787409701,
+          "std": 0.0066011180690134135,
+          "standard_error": 0.0029211947506315697,
+          "ci_low": 0.9717750257997937,
+          "ci_high": 0.9835397316821466,
+          "degenerate": false
+        },
+        "bootstrap_f1_macro": {
+          "available": true,
+          "mean": 0.9810713505801762,
+          "std": 0.005812928373850702,
+          "standard_error": 0.002566686781133844,
+          "ci_low": 0.9763455522449866,
+          "ci_high": 0.9858560274412029,
+          "degenerate": false
+        },
+        "uncertainty_summary": {
+          "balanced_accuracy": {
+            "available": true,
+            "mean": 0.9776573787409701,
+            "std": 0.0066011180690134135,
+            "standard_error": 0.0029211947506315697,
+            "ci_low": 0.9717750257997937,
+            "ci_high": 0.9835397316821466,
+            "degenerate": false
+          },
+          "f1_macro": {
+            "available": true,
+            "mean": 0.9810713505801762,
+            "std": 0.005812928373850702,
+            "standard_error": 0.002566686781133844,
+            "ci_low": 0.9763455522449866,
+            "ci_high": 0.9858560274412029,
+            "degenerate": false
+          }
+        },
+        "execution_status": "ok",
+        "fallback_strategy": null,
+        "minority_class": 0,
+        "majority_class": 1,
+        "minority_precision": 0.975609756097561,
+        "minority_recall": 0.9523809523809523,
+        "minority_f1": 0.963855421686747,
+        "majority_precision": 0.9726027397260274,
+        "majority_recall": 0.9861111111111112,
+        "majority_f1": 0.9793103448275863,
+        "false_positive_rate": 0.013888888888888888,
+        "false_negative_rate": 0.047619047619047616,
+        "false_positive_count": 1,
+        "false_negative_count": 2,
+        "binary_confusion_matrix_majority_first": [
+          [
+            71,
+            1
+          ],
+          [
+            2,
+            40
+          ]
+        ],
+        "selection_score": 0.9776573787409701,
+        "selection_primary_balanced_accuracy": 0.9776573787409701,
+        "selection_primary_f1_macro": 0.9810713505801762,
+        "selection_policy": "balanced_accuracy",
+        "selection_minority_precision_floor": null,
+        "meets_minority_precision_floor": true,
+        "selection_penalty": 0.0
+      },
+      "best_model_artifact": "outputs\\20260420_204038_f673480a\\best_model.joblib",
+      "best_model_summary_path": "outputs\\20260420_204038_f673480a\\best_model_summary.txt",
+      "replan_history_length": 2,
+      "plan": {
+        "steps": [
+          {
+            "name": "profile_dataset",
+            "reason": "Always profile the dataset first.",
+            "enabled": true
+          },
+          {
+            "name": "build_preprocessor",
+            "reason": "Use encoding mode: standard_ohe",
+            "enabled": true
+          },
+          {
+            "name": "check_small_dataset_strategy",
+            "reason": "Small dataset detected; prefer stable and simpler approaches.",
+            "enabled": true
+          },
+          {
+            "name": "select_models",
+            "reason": "Select candidate models based on dataset profile.",
+            "enabled": true
+          },
+          {
+            "name": "prioritize_model:LogisticRegression",
+            "reason": "Memory suggests this model worked well previously on the same dataset.",
+            "enabled": true
+          },
+          {
+            "name": "tune_hyperparameters",
+            "reason": "Use lightweight search budget n_iter=5.",
+            "enabled": true
+          },
+          {
+            "name": "train_models",
+            "reason": "Train all enabled candidates.",
+            "enabled": true
+          },
+          {
+            "name": "evaluate",
+            "reason": "Evaluate trained models.",
+            "enabled": true
+          },
+          {
+            "name": "reflect",
+            "reason": "Analyze model outcomes and generate suggestions.",
+            "enabled": true
+          },
+          {
+            "name": "write_report",
+            "reason": "Write markdown summary and save artefacts.",
+            "enabled": true
+          },
+          {
+            "name": "replan_focus_top_models",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_raise_decision_threshold",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_attempt",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          }
+        ],
+        "settings": {
+          "memory_mode": "exact",
+          "similarity_top_k": 3,
+          "threshold_tuning": true,
+          "use_smote": false,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "standard_ohe",
+          "focus_top_models_only": true,
+          "threshold_objective": "precision_guarded",
+          "threshold_minority_precision_floor": 0.45,
+          "threshold_grid_mode": "precision_focused"
+        },
+        "summary": [
+          "profile_dataset",
+          "build_preprocessor",
+          "check_small_dataset_strategy",
+          "select_models",
+          "prioritize_model:LogisticRegression",
+          "tune_hyperparameters",
+          "train_models",
+          "evaluate",
+          "reflect",
+          "write_report",
+          "replan_focus_top_models",
+          "replan_raise_decision_threshold",
+          "replan_attempt"
+        ],
+        "effective_execution": {
+          "threshold_tuning": true,
+          "threshold_objective": "precision_guarded",
+          "threshold_grid_mode": "precision_focused",
+          "threshold_minority_precision_floor": 0.45,
+          "use_smote": false,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "balanced_accuracy",
+          "selection_minority_precision_floor": null,
+          "selection_score_weights": {},
+          "focus_top_models_only": true,
+          "use_memory": true,
+          "use_cv": true
+        },
+        "memory_context": {
+          "exact_match_found": true,
+          "similar_datasets": [
+            {
+              "fingerprint": "fp_bd5b8633803e",
+              "best_model": "RandomForest",
+              "shape": {
+                "rows": 20,
+                "cols": 6
+              },
+              "imbalance_ratio": 1.0,
+              "total_missing_pct": 0.0,
+              "cosine_similarity": 0.235867,
+              "euclidean_distance": 30.32817,
+              "combined_similarity": 0.164485,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_121e0131d9bf",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 5000,
+                "cols": 21
+              },
+              "imbalance_ratio": 17.182,
+              "total_missing_pct": 0.0,
+              "cosine_similarity": 0.16921,
+              "euclidean_distance": 33.954098,
+              "combined_similarity": 0.12,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_a19eea707fd3",
+              "best_model": "RandomForest",
+              "shape": {
+                "rows": 508,
+                "cols": 16
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 13.89,
+              "cosine_similarity": 0.119486,
+              "euclidean_distance": 33.625992,
+              "combined_similarity": 0.087774,
+              "memory_confidence": "very_low"
+            }
+          ]
+        },
+        "replan_history_length": 2
+      },
+      "plan_settings": {
+        "memory_mode": "exact",
+        "similarity_top_k": 3,
+        "threshold_tuning": true,
+        "use_smote": false,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "standard_ohe",
+        "focus_top_models_only": true,
+        "threshold_objective": "precision_guarded",
+        "threshold_minority_precision_floor": 0.45,
+        "threshold_grid_mode": "precision_focused"
+      },
+      "effective_execution": {
+        "threshold_tuning": true,
+        "threshold_objective": "precision_guarded",
+        "threshold_grid_mode": "precision_focused",
+        "threshold_minority_precision_floor": 0.45,
+        "use_smote": false,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "balanced_accuracy",
+        "selection_minority_precision_floor": null,
+        "selection_score_weights": {},
+        "focus_top_models_only": true,
+        "use_memory": true,
+        "use_cv": true
+      },
+      "fingerprint": "fp_e78e09a10861"
+    },
+    "fp_e27eda70032c": {
+      "meta_feature_vector": {
+        "rows_log": 6.2324480165505225,
+        "cols_log": 3.091042453358316,
+        "n_numeric": 9.0,
+        "n_categorical": 11.0,
+        "n_classes": 2.0,
+        "total_missing_pct": 14.16,
+        "imbalance_ratio": 3.233,
+        "estimated_ohe_log": 7.501082124259871,
+        "is_classification": 1.0,
+        "size_regime": 1.0,
+        "n_numeric_ratio": 0.45,
+        "n_categorical_ratio": 0.55,
+        "imbalance_bucket": 2.0,
+        "imbalance_ratio_capped": 3.233,
+        "n_high_cardinality_categoricals": 5.0,
+        "n_constant_columns": 1.0
+      },
+      "last_seen": "2026-04-20T20:43:09Z",
+      "target": "third_party_verified",
+      "shape": {
+        "rows": 508,
+        "cols": 21
+      },
+      "is_classification": true,
+      "n_numeric": 9,
+      "n_categorical": 11,
+      "n_classes": 2,
+      "imbalance_ratio": 3.233,
+      "total_missing_pct": 14.16,
+      "estimated_ohe_dim": 1809,
+      "notes": [
+        "Small dataset (<1000 rows): prefer simpler models / guard against overfitting.",
+        "Overall missingness is notable (>10%): review imputation strategy carefully.",
+        "High-cardinality categorical features detected: company_id, company_name, ticker, industry, notes",
+        "Constant/near-constant columns detected: data_collection_date",
+        "Estimated one-hot expansion is large (>100): watch memory usage and overfitting.",
+        "Imbalance detected (ratio >= 3.0): prioritise macro metrics / balanced accuracy.",
+        "Compact OHE mitigation applied: rare categories grouped and category expansion capped.",
+        "Replan: adjusting strategy after reflection."
+      ],
+      "encoding_strategy": {
+        "compact_ohe_applied": true,
+        "high_cardinality_detected": true,
+        "high_cardinality_columns": [
+          "company_id",
+          "company_name",
+          "industry",
+          "notes",
+          "ticker"
+        ],
+        "estimated_ohe_dim_before": 1809,
+        "handle_unknown": "infrequent_if_exist",
+        "min_frequency": 0.01,
+        "max_categories": 25,
+        "encoding_mode_used": "compact_ohe"
+      },
+      "best_model": "RandomForest",
+      "best_metrics": {
+        "model": "RandomForest",
+        "accuracy": 0.9215686274509803,
+        "balanced_accuracy": 0.8621794871794872,
+        "f1_macro": 0.884090909090909,
+        "precision_macro": 0.9134146341463415,
+        "recall_macro": 0.8621794871794872,
+        "threshold_tuned": true,
+        "threshold_used": 0.5,
+        "threshold_tuning_summary": {
+          "objective": "minority_recall_priority",
+          "grid_mode": "recall_focused",
+          "minority_precision_floor": 0.35,
+          "best_score": 0.8511278195488721,
+          "best_threshold_metrics": {
+            "balanced_accuracy": 0.8972431077694235,
+            "f1_macro": 0.8972431077694235,
+            "minority_precision": 0.8421052631578947,
+            "minority_recall": 0.8421052631578947,
+            "false_positive_rate": 0.047619047619047616
+          },
+          "status": "ok"
+        },
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.35,
+        "smote_used": true,
+        "tuning_used": true,
+        "tuning_best_score": 0.8908856111526015,
+        "tuning_best_params": {
+          "model__n_estimators": 200,
+          "model__min_samples_split": 10,
+          "model__min_samples_leaf": 1,
+          "model__max_depth": 20
+        },
+        "search_budget_n_iter": 5,
+        "use_cv": true,
+        "cv_folds_used": 5,
+        "cv_mean_balanced_accuracy": 0.9052122241086588,
+        "cv_std_balanced_accuracy": 0.044411016324596715,
+        "cv_mean_f1_macro": 0.899484985867691,
+        "cv_std_f1_macro": 0.04327927786119157,
+        "cv_fold_scores_balanced_accuracy": [
+          0.8758064516129033,
+          0.9393039049235994,
+          0.8646010186757216,
+          0.9758064516129032,
+          0.8705432937181664
+        ],
+        "cv_fold_scores_f1_macro": [
+          0.8822564102564102,
+          0.9474594594594594,
+          0.8392857142857142,
+          0.9510179399314654,
+          0.8774054054054055
+        ],
+        "bootstrap_balanced_accuracy": {
+          "available": true,
+          "mean": 0.9052122241086588,
+          "std": 0.044411016324596715,
+          "standard_error": 0.019935959273585175,
+          "ci_low": 0.8714601018675723,
+          "ci_high": 0.9539049235993209,
+          "degenerate": false
+        },
+        "bootstrap_f1_macro": {
+          "available": true,
+          "mean": 0.899484985867691,
+          "std": 0.04327927786119157,
+          "standard_error": 0.01935593449865672,
+          "ci_low": 0.864097930897931,
+          "ci_high": 0.9365539379020532,
+          "degenerate": false
+        },
+        "uncertainty_summary": {
+          "balanced_accuracy": {
+            "available": true,
+            "mean": 0.9052122241086588,
+            "std": 0.044411016324596715,
+            "standard_error": 0.019935959273585175,
+            "ci_low": 0.8714601018675723,
+            "ci_high": 0.9539049235993209,
+            "degenerate": false
+          },
+          "f1_macro": {
+            "available": true,
+            "mean": 0.899484985867691,
+            "std": 0.04327927786119157,
+            "standard_error": 0.01935593449865672,
+            "ci_low": 0.864097930897931,
+            "ci_high": 0.9365539379020532,
+            "degenerate": false
+          }
+        },
+        "execution_status": "ok",
+        "fallback_strategy": null,
+        "minority_class": false,
+        "majority_class": true,
+        "minority_precision": 0.9,
+        "minority_recall": 0.75,
+        "minority_f1": 0.8181818181818182,
+        "majority_precision": 0.926829268292683,
+        "majority_recall": 0.9743589743589743,
+        "majority_f1": 0.9500000000000001,
+        "false_positive_rate": 0.02564102564102564,
+        "false_negative_rate": 0.25,
+        "false_positive_count": 2,
+        "false_negative_count": 6,
+        "binary_confusion_matrix_majority_first": [
+          [
+            76,
+            2
+          ],
+          [
+            6,
+            18
+          ]
+        ],
+        "selection_score": 0.8795076375236173,
+        "selection_primary_balanced_accuracy": 0.9052122241086588,
+        "selection_primary_f1_macro": 0.899484985867691,
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "meets_minority_precision_floor": true,
+        "selection_penalty": 0.0
+      },
+      "best_model_artifact": "outputs\\20260420_204214_fbddcb06\\best_model.joblib",
+      "best_model_summary_path": "outputs\\20260420_204214_fbddcb06\\best_model_summary.txt",
+      "replan_history_length": 2,
+      "plan": {
+        "steps": [
+          {
+            "name": "profile_dataset",
+            "reason": "Always profile the dataset first.",
+            "enabled": true
+          },
+          {
+            "name": "handle_missing_data",
+            "reason": "Missingness is notable and should be handled carefully.",
+            "enabled": true
+          },
+          {
+            "name": "watch_high_cardinality_categoricals",
+            "reason": "High-cardinality categorical features detected.",
+            "enabled": true
+          },
+          {
+            "name": "watch_large_ohe_expansion",
+            "reason": "Estimated one-hot expansion is large.",
+            "enabled": true
+          },
+          {
+            "name": "review_constant_columns",
+            "reason": "Constant or near-constant columns were detected.",
+            "enabled": true
+          },
+          {
+            "name": "build_preprocessor",
+            "reason": "Use encoding mode: compact_ohe",
+            "enabled": true
+          },
+          {
+            "name": "check_small_dataset_strategy",
+            "reason": "Small dataset detected; prefer stable and simpler approaches.",
+            "enabled": true
+          },
+          {
+            "name": "select_models",
+            "reason": "Select candidate models based on dataset profile.",
+            "enabled": true
+          },
+          {
+            "name": "prioritize_model:SVC_RBF",
+            "reason": "Memory suggests this model worked well on a similar dataset.",
+            "enabled": true
+          },
+          {
+            "name": "consider_imbalance_strategy",
+            "reason": "Class imbalance detected; consider SMOTE / threshold tuning / macro metrics.",
+            "enabled": true
+          },
+          {
+            "name": "tune_hyperparameters",
+            "reason": "Use lightweight search budget n_iter=5.",
+            "enabled": true
+          },
+          {
+            "name": "train_models",
+            "reason": "Train all enabled candidates.",
+            "enabled": true
+          },
+          {
+            "name": "evaluate",
+            "reason": "Evaluate trained models.",
+            "enabled": true
+          },
+          {
+            "name": "reflect",
+            "reason": "Analyze model outcomes and generate suggestions.",
+            "enabled": true
+          },
+          {
+            "name": "write_report",
+            "reason": "Write markdown summary and save artefacts.",
+            "enabled": true
+          },
+          {
+            "name": "replan_enable_imbalance_controls",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_switch_selection_metric",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_focus_top_models",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_attempt",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          }
+        ],
+        "settings": {
+          "memory_mode": "similarity",
+          "similarity_top_k": 3,
+          "threshold_tuning": true,
+          "use_smote": true,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "compact_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": 0.4,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.4,
+            "f1_macro": 0.15,
+            "minority_precision": 0.3,
+            "minority_recall": 0.15
+          },
+          "threshold_objective": "minority_recall_priority",
+          "threshold_minority_precision_floor": 0.35,
+          "threshold_grid_mode": "recall_focused",
+          "focus_top_models_only": true
+        },
+        "summary": [
+          "profile_dataset",
+          "handle_missing_data",
+          "watch_high_cardinality_categoricals",
+          "watch_large_ohe_expansion",
+          "review_constant_columns",
+          "build_preprocessor",
+          "check_small_dataset_strategy",
+          "select_models",
+          "prioritize_model:SVC_RBF",
+          "consider_imbalance_strategy",
+          "tune_hyperparameters",
+          "train_models",
+          "evaluate",
+          "reflect",
+          "write_report",
+          "replan_enable_imbalance_controls",
+          "replan_switch_selection_metric",
+          "replan_focus_top_models",
+          "replan_attempt"
+        ],
+        "effective_execution": {
+          "threshold_tuning": true,
+          "threshold_objective": "minority_recall_priority",
+          "threshold_grid_mode": "recall_focused",
+          "threshold_minority_precision_floor": 0.35,
+          "use_smote": true,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "compact_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": 0.4,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.4,
+            "f1_macro": 0.15,
+            "minority_precision": 0.3,
+            "minority_recall": 0.15
+          },
+          "focus_top_models_only": true,
+          "use_memory": true,
+          "use_cv": true
+        },
+        "memory_context": {
+          "exact_match_found": false,
+          "similar_datasets": [
+            {
+              "fingerprint": "fp_a19eea707fd3",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 508,
+                "cols": 16
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 13.89,
+              "cosine_similarity": 0.963482,
+              "euclidean_distance": 6.808237,
+              "combined_similarity": 0.671088,
+              "memory_confidence": "low"
+            },
+            {
+              "fingerprint": "fp_e78e09a10861",
+              "best_model": "LogisticRegression",
+              "shape": {
+                "rows": 569,
+                "cols": 31
+              },
+              "imbalance_ratio": 1.684,
+              "total_missing_pct": 0.0,
+              "cosine_similarity": 0.459863,
+              "euclidean_distance": 29.17754,
+              "combined_similarity": 0.310509,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_bd5b8633803e",
+              "best_model": "RandomForest",
+              "shape": {
+                "rows": 20,
+                "cols": 6
+              },
+              "imbalance_ratio": 1.0,
+              "total_missing_pct": 0.0,
+              "cosine_similarity": 0.385641,
+              "euclidean_distance": 22.397656,
+              "combined_similarity": 0.265625,
+              "memory_confidence": "very_low"
+            }
+          ]
+        },
+        "replan_history_length": 2
+      },
+      "plan_settings": {
+        "memory_mode": "similarity",
+        "similarity_top_k": 3,
+        "threshold_tuning": true,
+        "use_smote": true,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "compact_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.4,
+          "f1_macro": 0.15,
+          "minority_precision": 0.3,
+          "minority_recall": 0.15
+        },
+        "threshold_objective": "minority_recall_priority",
+        "threshold_minority_precision_floor": 0.35,
+        "threshold_grid_mode": "recall_focused",
+        "focus_top_models_only": true
+      },
+      "effective_execution": {
+        "threshold_tuning": true,
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.35,
+        "use_smote": true,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "compact_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.4,
+          "f1_macro": 0.15,
+          "minority_precision": 0.3,
+          "minority_recall": 0.15
+        },
+        "focus_top_models_only": true,
+        "use_memory": true,
+        "use_cv": true
+      },
+      "fingerprint": "fp_e27eda70032c"
+    },
+    "fp_755babc861ad": {
+      "meta_feature_vector": {
+        "rows_log": 6.90875477931522,
+        "cols_log": 2.5649493574615367,
+        "n_numeric": 5.0,
+        "n_categorical": 6.0,
+        "n_classes": 2.0,
+        "total_missing_pct": 1.0,
+        "imbalance_ratio": 1.618,
+        "estimated_ohe_log": 2.995732273553991,
+        "is_classification": 1.0,
+        "size_regime": 1.0,
+        "n_numeric_ratio": 0.45454545454545453,
+        "n_categorical_ratio": 0.5454545454545454,
+        "imbalance_bucket": 1.0,
+        "imbalance_ratio_capped": 1.618,
+        "n_high_cardinality_categoricals": 0.0,
+        "n_constant_columns": 0.0
+      },
+      "last_seen": "2026-04-20T22:26:22Z",
+      "target": "churned",
+      "shape": {
+        "rows": 1000,
+        "cols": 12
+      },
+      "is_classification": true,
+      "n_numeric": 5,
+      "n_categorical": 6,
+      "n_classes": 2,
+      "imbalance_ratio": 1.618,
+      "total_missing_pct": 1.0,
+      "estimated_ohe_dim": 19,
+      "notes": [
+        "Replan: adjusting strategy after reflection."
+      ],
+      "encoding_strategy": {
+        "compact_ohe_applied": false,
+        "high_cardinality_detected": false,
+        "high_cardinality_columns": [],
+        "estimated_ohe_dim_before": 19,
+        "handle_unknown": "ignore",
+        "min_frequency": null,
+        "max_categories": null,
+        "encoding_mode_used": "standard_ohe"
+      },
+      "best_model": "SVC_RBF",
+      "best_metrics": {
+        "model": "SVC_RBF",
+        "accuracy": 0.38,
+        "balanced_accuracy": 0.5,
+        "f1_macro": 0.2753623188405797,
+        "precision_macro": 0.19,
+        "recall_macro": 0.5,
+        "threshold_tuned": true,
+        "threshold_used": 0.15,
+        "threshold_tuning_summary": {
+          "objective": "minority_recall_priority",
+          "grid_mode": "recall_focused",
+          "minority_precision_floor": 0.25,
+          "best_score": 0.6522207459473426,
+          "best_threshold_metrics": {
+            "balanced_accuracy": 0.5353535353535354,
+            "f1_macro": 0.3510844648210192,
+            "minority_precision": 0.39869281045751637,
+            "minority_recall": 1.0,
+            "false_positive_rate": 0.9292929292929293
+          },
+          "status": "ok"
+        },
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.25,
+        "smote_used": false,
+        "tuning_used": true,
+        "tuning_best_score": 0.6281444285031085,
+        "tuning_best_params": {
+          "model__gamma": 0.01,
+          "model__C": 10.0
+        },
+        "search_budget_n_iter": 8,
+        "use_cv": true,
+        "cv_folds_used": 5,
+        "cv_mean_balanced_accuracy": 0.6258641520483328,
+        "cv_std_balanced_accuracy": 0.017658704464936344,
+        "cv_mean_f1_macro": 0.6186818004501096,
+        "cv_std_f1_macro": 0.02522349940929593,
+        "cv_fold_scores_balanced_accuracy": [
+          0.6298228183474085,
+          0.6203841695644974,
+          0.6355356847160125,
+          0.6481205497598941,
+          0.5954575378538512
+        ],
+        "cv_fold_scores_f1_macro": [
+          0.628629624366444,
+          0.6132405900054265,
+          0.6287328490718321,
+          0.6491228070175439,
+          0.5736831317893011
+        ],
+        "bootstrap_balanced_accuracy": {
+          "available": true,
+          "mean": 0.6258641520483328,
+          "std": 0.017658704464936344,
+          "standard_error": 0.00784066617861178,
+          "ci_low": 0.6058056761176642,
+          "ci_high": 0.6382844841861235,
+          "degenerate": false
+        },
+        "bootstrap_f1_macro": {
+          "available": true,
+          "mean": 0.6186818004501096,
+          "std": 0.02522349940929593,
+          "standard_error": 0.011148372452249818,
+          "ci_low": 0.5895061150757513,
+          "ci_high": 0.6368268974268839,
+          "degenerate": false
+        },
+        "uncertainty_summary": {
+          "balanced_accuracy": {
+            "available": true,
+            "mean": 0.6258641520483328,
+            "std": 0.017658704464936344,
+            "standard_error": 0.00784066617861178,
+            "ci_low": 0.6058056761176642,
+            "ci_high": 0.6382844841861235,
+            "degenerate": false
+          },
+          "f1_macro": {
+            "available": true,
+            "mean": 0.6186818004501096,
+            "std": 0.02522349940929593,
+            "standard_error": 0.011148372452249818,
+            "ci_low": 0.5895061150757513,
+            "ci_high": 0.6368268974268839,
+            "degenerate": false
+          }
+        },
+        "execution_status": "ok",
+        "fallback_strategy": null,
+        "minority_class": 1,
+        "majority_class": 0,
+        "minority_precision": 0.38,
+        "minority_recall": 1.0,
+        "minority_f1": 0.5507246376811594,
+        "majority_precision": 0.0,
+        "majority_recall": 0.0,
+        "majority_f1": 0.0,
+        "false_positive_rate": 1.0,
+        "false_negative_rate": 0.0,
+        "false_positive_count": 124,
+        "false_negative_count": 0,
+        "binary_confusion_matrix_majority_first": [
+          [
+            0,
+            124
+          ],
+          [
+            0,
+            76
+          ]
+        ],
+        "selection_score": 0.6229912114090435,
+        "selection_primary_balanced_accuracy": 0.6258641520483328,
+        "selection_primary_f1_macro": 0.6186818004501096,
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": null,
+        "meets_minority_precision_floor": true,
+        "selection_penalty": 0.0
+      },
+      "best_model_artifact": "outputs\\20260420_222551_884313bd\\best_model.joblib",
+      "best_model_summary_path": "outputs\\20260420_222551_884313bd\\best_model_summary.txt",
+      "replan_history_length": 2,
+      "plan": {
+        "steps": [
+          {
+            "name": "profile_dataset",
+            "reason": "Always profile the dataset first.",
+            "enabled": true
+          },
+          {
+            "name": "build_preprocessor",
+            "reason": "Use encoding mode: standard_ohe",
+            "enabled": true
+          },
+          {
+            "name": "select_models",
+            "reason": "Select candidate models based on dataset profile.",
+            "enabled": true
+          },
+          {
+            "name": "consult_memory_hint",
+            "reason": "Similar prior runs were found, but confidence was too low to prioritize any specific model.",
+            "enabled": true
+          },
+          {
+            "name": "tune_hyperparameters",
+            "reason": "Use lightweight search budget n_iter=5.",
+            "enabled": true
+          },
+          {
+            "name": "train_models",
+            "reason": "Train all enabled candidates.",
+            "enabled": true
+          },
+          {
+            "name": "evaluate",
+            "reason": "Evaluate trained models.",
+            "enabled": true
+          },
+          {
+            "name": "reflect",
+            "reason": "Analyze model outcomes and generate suggestions.",
+            "enabled": true
+          },
+          {
+            "name": "write_report",
+            "reason": "Write markdown summary and save artefacts.",
+            "enabled": true
+          },
+          {
+            "name": "replan_focus_top_models",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_increase_search_budget",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_lower_decision_threshold",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_attempt",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          }
+        ],
+        "settings": {
+          "memory_mode": "similarity",
+          "memory_confidence": "very_low",
+          "similarity_top_k": 3,
+          "threshold_tuning": true,
+          "threshold_objective": "minority_recall_priority",
+          "threshold_grid_mode": "recall_focused",
+          "threshold_minority_precision_floor": 0.25,
+          "use_smote": false,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 8,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": null,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.6,
+            "f1_macro": 0.4,
+            "minority_precision": 0.0,
+            "minority_recall": 0.0
+          },
+          "focus_top_models_only": true
+        },
+        "summary": [
+          "profile_dataset",
+          "build_preprocessor",
+          "select_models",
+          "consult_memory_hint",
+          "tune_hyperparameters",
+          "train_models",
+          "evaluate",
+          "reflect",
+          "write_report",
+          "replan_focus_top_models",
+          "replan_increase_search_budget",
+          "replan_lower_decision_threshold",
+          "replan_attempt"
+        ],
+        "effective_execution": {
+          "threshold_tuning": true,
+          "threshold_objective": "minority_recall_priority",
+          "threshold_grid_mode": "recall_focused",
+          "threshold_minority_precision_floor": 0.25,
+          "use_smote": false,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 8,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": null,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.6,
+            "f1_macro": 0.4,
+            "minority_precision": 0.0,
+            "minority_recall": 0.0
+          },
+          "focus_top_models_only": true,
+          "use_memory": true,
+          "use_cv": true
+        },
+        "memory_context": {
+          "exact_match_found": false,
+          "similar_datasets": [
+            {
+              "fingerprint": "fp_e27eda70032c",
+              "best_model": "RandomForest",
+              "shape": {
+                "rows": 508,
+                "cols": 21
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 14.16,
+              "cosine_similarity": 0.779449,
+              "euclidean_distance": 16.353423,
+              "combined_similarity": 0.526811,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_a19eea707fd3",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 508,
+                "cols": 16
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 13.89,
+              "cosine_similarity": 0.750641,
+              "euclidean_distance": 14.000385,
+              "combined_similarity": 0.511249,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_bd5b8633803e",
+              "best_model": "RandomForest",
+              "shape": {
+                "rows": 20,
+                "cols": 6
+              },
+              "imbalance_ratio": 1.0,
+              "total_missing_pct": 0.0,
+              "cosine_similarity": 0.677158,
+              "euclidean_distance": 9.281869,
+              "combined_similarity": 0.474194,
+              "memory_confidence": "very_low"
+            }
+          ]
+        },
+        "replan_history_length": 2
+      },
+      "plan_settings": {
+        "memory_mode": "similarity",
+        "memory_confidence": "very_low",
+        "similarity_top_k": 3,
+        "threshold_tuning": true,
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.25,
+        "use_smote": false,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 8,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": null,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.6,
+          "f1_macro": 0.4,
+          "minority_precision": 0.0,
+          "minority_recall": 0.0
+        },
+        "focus_top_models_only": true
+      },
+      "effective_execution": {
+        "threshold_tuning": true,
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.25,
+        "use_smote": false,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 8,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": null,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.6,
+          "f1_macro": 0.4,
+          "minority_precision": 0.0,
+          "minority_recall": 0.0
+        },
+        "focus_top_models_only": true,
+        "use_memory": true,
+        "use_cv": true
+      },
+      "fingerprint": "fp_755babc861ad"
+    },
+    "fp_8941773b24f7": {
+      "meta_feature_vector": {
+        "rows_log": 6.90875477931522,
+        "cols_log": 2.70805020110221,
+        "n_numeric": 8.0,
+        "n_categorical": 5.0,
+        "n_classes": 2.0,
+        "total_missing_pct": 0.86,
+        "imbalance_ratio": 124.0,
+        "estimated_ohe_log": 3.044522437723423,
+        "is_classification": 1.0,
+        "size_regime": 1.0,
+        "n_numeric_ratio": 0.6153846153846154,
+        "n_categorical_ratio": 0.3846153846153846,
+        "imbalance_bucket": 3.0,
+        "imbalance_ratio_capped": 20.0,
+        "n_high_cardinality_categoricals": 0.0,
+        "n_constant_columns": 0.0
+      },
+      "last_seen": "2026-04-20T22:36:13Z",
+      "target": "loan_default",
+      "shape": {
+        "rows": 1000,
+        "cols": 14
+      },
+      "is_classification": true,
+      "n_numeric": 8,
+      "n_categorical": 5,
+      "n_classes": 2,
+      "imbalance_ratio": 124.0,
+      "total_missing_pct": 0.86,
+      "estimated_ohe_dim": 20,
+      "notes": [
+        "Imbalance detected (ratio >= 3.0): prioritise macro metrics / balanced accuracy.",
+        "Replan: adjusting strategy after reflection."
+      ],
+      "encoding_strategy": {
+        "compact_ohe_applied": false,
+        "high_cardinality_detected": false,
+        "high_cardinality_columns": [],
+        "estimated_ohe_dim_before": 20,
+        "handle_unknown": "ignore",
+        "min_frequency": null,
+        "max_categories": null,
+        "encoding_mode_used": "standard_ohe"
+      },
+      "best_model": "DummyMostFrequent",
+      "best_metrics": {
+        "model": "DummyMostFrequent",
+        "accuracy": 0.99,
+        "balanced_accuracy": 0.5,
+        "f1_macro": 0.49748743718592964,
+        "precision_macro": 0.495,
+        "recall_macro": 0.5,
+        "threshold_tuned": false,
+        "threshold_used": 0.5,
+        "threshold_tuning_summary": {
+          "objective": "minority_recall_priority",
+          "grid_mode": "recall_focused",
+          "minority_precision_floor": 0.35,
+          "best_score": null,
+          "best_threshold_metrics": {},
+          "status": "disabled"
+        },
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.35,
+        "smote_used": false,
+        "tuning_used": false,
+        "tuning_best_score": null,
+        "tuning_best_params": {},
+        "search_budget_n_iter": 0,
+        "use_cv": true,
+        "cv_folds_used": 5,
+        "cv_mean_balanced_accuracy": 0.5,
+        "cv_std_balanced_accuracy": 0.0,
+        "cv_mean_f1_macro": 0.4981171506870921,
+        "cv_std_f1_macro": 0.0006309023875712194,
+        "cv_fold_scores_balanced_accuracy": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "cv_fold_scores_f1_macro": [
+          0.49843260188087773,
+          0.49843260188087773,
+          0.49843260188087773,
+          0.49843260188087773,
+          0.4968553459119497
+        ],
+        "bootstrap_balanced_accuracy": {
+          "available": true,
+          "mean": 0.5,
+          "std": 0.0,
+          "standard_error": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "degenerate": true
+        },
+        "bootstrap_f1_macro": {
+          "available": true,
+          "mean": 0.4981171506870921,
+          "std": 0.0006309023875712194,
+          "standard_error": 0.00027752835224281893,
+          "ci_low": 0.4971707971057353,
+          "ci_high": 0.4984326018808777,
+          "degenerate": false
+        },
+        "uncertainty_summary": {
+          "balanced_accuracy": {
+            "available": true,
+            "mean": 0.5,
+            "std": 0.0,
+            "standard_error": 0.0,
+            "ci_low": null,
+            "ci_high": null,
+            "degenerate": true
+          },
+          "f1_macro": {
+            "available": true,
+            "mean": 0.4981171506870921,
+            "std": 0.0006309023875712194,
+            "standard_error": 0.00027752835224281893,
+            "ci_low": 0.4971707971057353,
+            "ci_high": 0.4984326018808777,
+            "degenerate": false
+          }
+        },
+        "execution_status": "ok",
+        "fallback_strategy": null,
+        "minority_class": 1,
+        "majority_class": 0,
+        "minority_precision": 0.0,
+        "minority_recall": 0.0,
+        "minority_f1": 0.0,
+        "majority_precision": 0.99,
+        "majority_recall": 1.0,
+        "majority_f1": 0.9949748743718593,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "false_positive_count": 0,
+        "false_negative_count": 2,
+        "binary_confusion_matrix_majority_first": [
+          [
+            198,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "selection_score": -0.12528242739693618,
+        "selection_primary_balanced_accuracy": 0.5,
+        "selection_primary_f1_macro": 0.4981171506870921,
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "meets_minority_precision_floor": false,
+        "selection_penalty": 0.4
+      },
+      "best_model_artifact": "outputs\\20260420_223553_cb72c797\\best_model.joblib",
+      "best_model_summary_path": "outputs\\20260420_223553_cb72c797\\best_model_summary.txt",
+      "replan_history_length": 2,
+      "plan": {
+        "steps": [
+          {
+            "name": "profile_dataset",
+            "reason": "Always profile the dataset first.",
+            "enabled": true
+          },
+          {
+            "name": "build_preprocessor",
+            "reason": "Use encoding mode: standard_ohe",
+            "enabled": true
+          },
+          {
+            "name": "select_models",
+            "reason": "Select candidate models based on dataset profile.",
+            "enabled": true
+          },
+          {
+            "name": "set_precision_guardrails",
+            "reason": "Use minority-precision-aware ranking and constrained threshold tuning.",
+            "enabled": true
+          },
+          {
+            "name": "consult_memory_hint",
+            "reason": "Similar prior runs were found, but confidence was too low to prioritize any specific model.",
+            "enabled": true
+          },
+          {
+            "name": "consider_imbalance_strategy",
+            "reason": "Class imbalance detected; consider SMOTE, threshold tuning, and precision-aware ranking.",
+            "enabled": true
+          },
+          {
+            "name": "tune_hyperparameters",
+            "reason": "Use lightweight search budget n_iter=5.",
+            "enabled": true
+          },
+          {
+            "name": "train_models",
+            "reason": "Train all enabled candidates.",
+            "enabled": true
+          },
+          {
+            "name": "evaluate",
+            "reason": "Evaluate trained models.",
+            "enabled": true
+          },
+          {
+            "name": "reflect",
+            "reason": "Analyze model outcomes and generate suggestions.",
+            "enabled": true
+          },
+          {
+            "name": "write_report",
+            "reason": "Write markdown summary and save artefacts.",
+            "enabled": true
+          },
+          {
+            "name": "replan_enable_imbalance_controls",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_switch_selection_metric",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_attempt",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          }
+        ],
+        "settings": {
+          "memory_mode": "similarity",
+          "memory_confidence": "very_low",
+          "similarity_top_k": 3,
+          "threshold_tuning": true,
+          "threshold_objective": "minority_recall_priority",
+          "threshold_grid_mode": "recall_focused",
+          "threshold_minority_precision_floor": 0.35,
+          "use_smote": true,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": 0.4,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.4,
+            "f1_macro": 0.15,
+            "minority_precision": 0.3,
+            "minority_recall": 0.15
+          },
+          "focus_top_models_only": false
+        },
+        "summary": [
+          "profile_dataset",
+          "build_preprocessor",
+          "select_models",
+          "set_precision_guardrails",
+          "consult_memory_hint",
+          "consider_imbalance_strategy",
+          "tune_hyperparameters",
+          "train_models",
+          "evaluate",
+          "reflect",
+          "write_report",
+          "replan_enable_imbalance_controls",
+          "replan_switch_selection_metric",
+          "replan_attempt"
+        ],
+        "effective_execution": {
+          "threshold_tuning": true,
+          "threshold_objective": "minority_recall_priority",
+          "threshold_grid_mode": "recall_focused",
+          "threshold_minority_precision_floor": 0.35,
+          "use_smote": true,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": 0.4,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.4,
+            "f1_macro": 0.15,
+            "minority_precision": 0.3,
+            "minority_recall": 0.15
+          },
+          "focus_top_models_only": false,
+          "use_memory": true,
+          "use_cv": true
+        },
+        "memory_context": {
+          "exact_match_found": false,
+          "similar_datasets": [
+            {
+              "fingerprint": "fp_121e0131d9bf",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 5000,
+                "cols": 21
+              },
+              "imbalance_ratio": 17.182,
+              "total_missing_pct": 0.0,
+              "cosine_similarity": 0.651501,
+              "euclidean_distance": 107.708241,
+              "combined_similarity": 0.426695,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_a19eea707fd3",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 508,
+                "cols": 16
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 13.89,
+              "cosine_similarity": 0.255086,
+              "euclidean_distance": 122.661679,
+              "combined_similarity": 0.168636,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_755babc861ad",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 1000,
+                "cols": 12
+              },
+              "imbalance_ratio": 1.618,
+              "total_missing_pct": 1.0,
+              "cosine_similarity": 0.254216,
+              "euclidean_distance": 123.811736,
+              "combined_similarity": 0.168045,
+              "memory_confidence": "very_low"
+            }
+          ]
+        },
+        "replan_history_length": 2
+      },
+      "plan_settings": {
+        "memory_mode": "similarity",
+        "memory_confidence": "very_low",
+        "similarity_top_k": 3,
+        "threshold_tuning": true,
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.35,
+        "use_smote": true,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.4,
+          "f1_macro": 0.15,
+          "minority_precision": 0.3,
+          "minority_recall": 0.15
+        },
+        "focus_top_models_only": false
+      },
+      "effective_execution": {
+        "threshold_tuning": true,
+        "threshold_objective": "minority_recall_priority",
+        "threshold_grid_mode": "recall_focused",
+        "threshold_minority_precision_floor": 0.35,
+        "use_smote": true,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": 0.4,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.4,
+          "f1_macro": 0.15,
+          "minority_precision": 0.3,
+          "minority_recall": 0.15
+        },
+        "focus_top_models_only": false,
+        "use_memory": true,
+        "use_cv": true
+      },
+      "fingerprint": "fp_8941773b24f7"
+    },
+    "fp_a86f33e26ec9": {
+      "meta_feature_vector": {
+        "rows_log": 6.90875477931522,
+        "cols_log": 3.091042453358316,
+        "n_numeric": 3.0,
+        "n_categorical": 17.0,
+        "n_classes": 2.0,
+        "total_missing_pct": 0.0,
+        "imbalance_ratio": 2.333,
+        "estimated_ohe_log": 4.23410650459726,
+        "is_classification": 1.0,
+        "size_regime": 1.0,
+        "n_numeric_ratio": 0.15,
+        "n_categorical_ratio": 0.85,
+        "imbalance_bucket": 1.0,
+        "imbalance_ratio_capped": 2.333,
+        "n_high_cardinality_categoricals": 0.0,
+        "n_constant_columns": 0.0
+      },
+      "last_seen": "2026-04-20T22:45:30Z",
+      "target": "credit_risk",
+      "shape": {
+        "rows": 1000,
+        "cols": 21
+      },
+      "is_classification": true,
+      "n_numeric": 3,
+      "n_categorical": 17,
+      "n_classes": 2,
+      "imbalance_ratio": 2.333,
+      "total_missing_pct": 0.0,
+      "estimated_ohe_dim": 68,
+      "notes": [
+        "Replan: adjusting strategy after reflection."
+      ],
+      "encoding_strategy": {
+        "compact_ohe_applied": false,
+        "high_cardinality_detected": false,
+        "high_cardinality_columns": [],
+        "estimated_ohe_dim_before": 68,
+        "handle_unknown": "ignore",
+        "min_frequency": null,
+        "max_categories": null,
+        "encoding_mode_used": "standard_ohe"
+      },
+      "best_model": "GradientBoosting",
+      "best_metrics": {
+        "model": "GradientBoosting",
+        "accuracy": 0.73,
+        "balanced_accuracy": 0.7261904761904763,
+        "f1_macro": 0.7032967032967032,
+        "precision_macro": 0.6979166666666666,
+        "recall_macro": 0.7261904761904763,
+        "threshold_tuned": true,
+        "threshold_used": 0.7,
+        "threshold_tuning_summary": {
+          "objective": "precision_guarded",
+          "grid_mode": "precision_focused",
+          "minority_precision_floor": 0.45,
+          "best_score": 0.6267919619893304,
+          "best_threshold_metrics": {
+            "balanced_accuracy": 0.7247023809523809,
+            "f1_macro": 0.7034354929091771,
+            "minority_precision": 0.5396825396825397,
+            "minority_recall": 0.7083333333333334,
+            "false_positive_rate": 0.25892857142857145
+          },
+          "status": "ok"
+        },
+        "threshold_objective": "precision_guarded",
+        "threshold_grid_mode": "precision_focused",
+        "threshold_minority_precision_floor": 0.45,
+        "smote_used": false,
+        "tuning_used": true,
+        "tuning_best_score": 0.6773997086615683,
+        "tuning_best_params": {
+          "model__subsample": 1.0,
+          "model__n_estimators": 200,
+          "model__max_depth": 3,
+          "model__learning_rate": 0.1
+        },
+        "search_budget_n_iter": 8,
+        "use_cv": true,
+        "cv_folds_used": 5,
+        "cv_mean_balanced_accuracy": 0.6767857142857143,
+        "cv_std_balanced_accuracy": 0.013020620746563903,
+        "cv_mean_f1_macro": 0.6860195105073317,
+        "cv_std_f1_macro": 0.017003919191639464,
+        "cv_fold_scores_balanced_accuracy": [
+          0.6994047619047619,
+          0.6636904761904762,
+          0.6815476190476191,
+          0.6651785714285714,
+          0.6741071428571428
+        ],
+        "cv_fold_scores_f1_macro": [
+          0.7166666666666666,
+          0.670846394984326,
+          0.6836753906985502,
+          0.6698498008541677,
+          0.6890592993329481
+        ],
+        "bootstrap_balanced_accuracy": {
+          "available": true,
+          "mean": 0.6767857142857143,
+          "std": 0.013020620746563903,
+          "standard_error": 0.0058429047284420405,
+          "ci_low": 0.6675595238095239,
+          "ci_high": 0.6907738095238095,
+          "degenerate": false
+        },
+        "bootstrap_f1_macro": {
+          "available": true,
+          "mean": 0.6860195105073317,
+          "std": 0.017003919191639464,
+          "standard_error": 0.0076788143210550185,
+          "ci_low": 0.6738910193759554,
+          "ci_high": 0.7045469380062996,
+          "degenerate": false
+        },
+        "uncertainty_summary": {
+          "balanced_accuracy": {
+            "available": true,
+            "mean": 0.6767857142857143,
+            "std": 0.013020620746563903,
+            "standard_error": 0.0058429047284420405,
+            "ci_low": 0.6675595238095239,
+            "ci_high": 0.6907738095238095,
+            "degenerate": false
+          },
+          "f1_macro": {
+            "available": true,
+            "mean": 0.6860195105073317,
+            "std": 0.017003919191639464,
+            "standard_error": 0.0076788143210550185,
+            "ci_low": 0.6738910193759554,
+            "ci_high": 0.7045469380062996,
+            "degenerate": false
+          }
+        },
+        "execution_status": "ok",
+        "fallback_strategy": null,
+        "minority_class": "bad",
+        "majority_class": "good",
+        "minority_precision": 0.5375,
+        "minority_recall": 0.7166666666666667,
+        "minority_f1": 0.6142857142857143,
+        "majority_precision": 0.8583333333333333,
+        "majority_recall": 0.7357142857142858,
+        "majority_f1": 0.7923076923076923,
+        "false_positive_rate": 0.2642857142857143,
+        "false_negative_rate": 0.2833333333333333,
+        "false_positive_count": 37,
+        "false_negative_count": 17,
+        "binary_confusion_matrix_majority_first": [
+          [
+            103,
+            37
+          ],
+          [
+            17,
+            43
+          ]
+        ],
+        "selection_score": 0.6804792327743613,
+        "selection_primary_balanced_accuracy": 0.6767857142857143,
+        "selection_primary_f1_macro": 0.6860195105073317,
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": null,
+        "meets_minority_precision_floor": true,
+        "selection_penalty": 0.0
+      },
+      "best_model_artifact": "outputs\\20260420_224443_e061bf5a\\best_model.joblib",
+      "best_model_summary_path": "outputs\\20260420_224443_e061bf5a\\best_model_summary.txt",
+      "replan_history_length": 2,
+      "plan": {
+        "steps": [
+          {
+            "name": "profile_dataset",
+            "reason": "Always profile the dataset first.",
+            "enabled": true
+          },
+          {
+            "name": "build_preprocessor",
+            "reason": "Use encoding mode: standard_ohe",
+            "enabled": true
+          },
+          {
+            "name": "select_models",
+            "reason": "Select candidate models based on dataset profile.",
+            "enabled": true
+          },
+          {
+            "name": "consult_memory_hint",
+            "reason": "Similar prior runs were found, but confidence was too low to prioritize any specific model.",
+            "enabled": true
+          },
+          {
+            "name": "tune_hyperparameters",
+            "reason": "Use lightweight search budget n_iter=5.",
+            "enabled": true
+          },
+          {
+            "name": "train_models",
+            "reason": "Train all enabled candidates.",
+            "enabled": true
+          },
+          {
+            "name": "evaluate",
+            "reason": "Evaluate trained models.",
+            "enabled": true
+          },
+          {
+            "name": "reflect",
+            "reason": "Analyze model outcomes and generate suggestions.",
+            "enabled": true
+          },
+          {
+            "name": "write_report",
+            "reason": "Write markdown summary and save artefacts.",
+            "enabled": true
+          },
+          {
+            "name": "replan_focus_top_models",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_increase_search_budget",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_raise_decision_threshold",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          },
+          {
+            "name": "replan_attempt",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          }
+        ],
+        "settings": {
+          "memory_mode": "similarity",
+          "memory_confidence": "very_low",
+          "similarity_top_k": 3,
+          "threshold_tuning": true,
+          "threshold_objective": "precision_guarded",
+          "threshold_grid_mode": "precision_focused",
+          "threshold_minority_precision_floor": 0.45,
+          "use_smote": false,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 8,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": null,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.6,
+            "f1_macro": 0.4,
+            "minority_precision": 0.0,
+            "minority_recall": 0.0
+          },
+          "focus_top_models_only": true
+        },
+        "summary": [
+          "profile_dataset",
+          "build_preprocessor",
+          "select_models",
+          "consult_memory_hint",
+          "tune_hyperparameters",
+          "train_models",
+          "evaluate",
+          "reflect",
+          "write_report",
+          "replan_focus_top_models",
+          "replan_increase_search_budget",
+          "replan_raise_decision_threshold",
+          "replan_attempt"
+        ],
+        "effective_execution": {
+          "threshold_tuning": true,
+          "threshold_objective": "precision_guarded",
+          "threshold_grid_mode": "precision_focused",
+          "threshold_minority_precision_floor": 0.45,
+          "use_smote": false,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 8,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": null,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.6,
+            "f1_macro": 0.4,
+            "minority_precision": 0.0,
+            "minority_recall": 0.0
+          },
+          "focus_top_models_only": true,
+          "use_memory": true,
+          "use_cv": true
+        },
+        "memory_context": {
+          "exact_match_found": false,
+          "similar_datasets": [
+            {
+              "fingerprint": "fp_755babc861ad",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 1000,
+                "cols": 12
+              },
+              "imbalance_ratio": 1.618,
+              "total_missing_pct": 1.0,
+              "cosine_similarity": 0.861822,
+              "euclidean_distance": 11.358622,
+              "combined_similarity": 0.588504,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_e27eda70032c",
+              "best_model": "RandomForest",
+              "shape": {
+                "rows": 508,
+                "cols": 21
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 14.16,
+              "cosine_similarity": 0.684586,
+              "euclidean_distance": 17.675863,
+              "combined_similarity": 0.463722,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_a19eea707fd3",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 508,
+                "cols": 16
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 13.89,
+              "cosine_similarity": 0.561307,
+              "euclidean_distance": 18.867506,
+              "combined_similarity": 0.382466,
+              "memory_confidence": "very_low"
+            }
+          ]
+        },
+        "replan_history_length": 2
+      },
+      "plan_settings": {
+        "memory_mode": "similarity",
+        "memory_confidence": "very_low",
+        "similarity_top_k": 3,
+        "threshold_tuning": true,
+        "threshold_objective": "precision_guarded",
+        "threshold_grid_mode": "precision_focused",
+        "threshold_minority_precision_floor": 0.45,
+        "use_smote": false,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 8,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": null,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.6,
+          "f1_macro": 0.4,
+          "minority_precision": 0.0,
+          "minority_recall": 0.0
+        },
+        "focus_top_models_only": true
+      },
+      "effective_execution": {
+        "threshold_tuning": true,
+        "threshold_objective": "precision_guarded",
+        "threshold_grid_mode": "precision_focused",
+        "threshold_minority_precision_floor": 0.45,
+        "use_smote": false,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 8,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": null,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.6,
+          "f1_macro": 0.4,
+          "minority_precision": 0.0,
+          "minority_recall": 0.0
+        },
+        "focus_top_models_only": true,
+        "use_memory": true,
+        "use_cv": true
+      },
+      "fingerprint": "fp_a86f33e26ec9"
+    },
+    "fp_e226bdafb4f3": {
+      "meta_feature_vector": {
+        "rows_log": 7.224753405767971,
+        "cols_log": 1.791759469228055,
+        "n_numeric": 4.0,
+        "n_categorical": 0.0,
+        "n_classes": 2.0,
+        "total_missing_pct": 0.0,
+        "imbalance_ratio": 1.249,
+        "estimated_ohe_log": 0.0,
+        "is_classification": 1.0,
+        "size_regime": 1.0,
+        "n_numeric_ratio": 1.0,
+        "n_categorical_ratio": 0.0,
+        "imbalance_bucket": 0.0,
+        "imbalance_ratio_capped": 1.249,
+        "n_high_cardinality_categoricals": 0.0,
+        "n_constant_columns": 0.0
+      },
+      "last_seen": "2026-04-21T08:55:28Z",
+      "target": "class",
+      "shape": {
+        "rows": 1372,
+        "cols": 5
+      },
+      "is_classification": true,
+      "n_numeric": 4,
+      "n_categorical": 0,
+      "n_classes": 2,
+      "imbalance_ratio": 1.249,
+      "total_missing_pct": 0.0,
+      "estimated_ohe_dim": 0,
+      "notes": [
+        "Replan: adjusting strategy after reflection."
+      ],
+      "encoding_strategy": {
+        "compact_ohe_applied": false,
+        "high_cardinality_detected": false,
+        "high_cardinality_columns": [],
+        "estimated_ohe_dim_before": 0,
+        "handle_unknown": "ignore",
+        "min_frequency": null,
+        "max_categories": null,
+        "encoding_mode_used": "standard_ohe"
+      },
+      "best_model": "SVC_RBF",
+      "best_metrics": {
+        "model": "SVC_RBF",
+        "accuracy": 0.9963636363636363,
+        "balanced_accuracy": 0.9967320261437909,
+        "f1_macro": 0.9963198394111743,
+        "precision_macro": 0.9959349593495934,
+        "recall_macro": 0.9967320261437909,
+        "threshold_tuned": true,
+        "threshold_used": 0.1,
+        "threshold_tuning_summary": {
+          "objective": "balanced_accuracy",
+          "grid_mode": "standard",
+          "minority_precision_floor": null,
+          "best_score": 1.000001,
+          "best_threshold_metrics": {
+            "balanced_accuracy": 1.0,
+            "f1_macro": 1.0,
+            "minority_precision": 1.0,
+            "minority_recall": 1.0,
+            "false_positive_rate": 0.0
+          },
+          "status": "ok"
+        },
+        "threshold_objective": "balanced_accuracy",
+        "threshold_grid_mode": "standard",
+        "threshold_minority_precision_floor": null,
+        "smote_used": false,
+        "tuning_used": true,
+        "tuning_best_score": 1.0,
+        "tuning_best_params": {
+          "model__gamma": 0.1,
+          "model__C": 10.0
+        },
+        "search_budget_n_iter": 5,
+        "use_cv": true,
+        "cv_folds_used": 5,
+        "cv_mean_balanced_accuracy": 1.0,
+        "cv_std_balanced_accuracy": 0.0,
+        "cv_mean_f1_macro": 1.0,
+        "cv_std_f1_macro": 0.0,
+        "cv_fold_scores_balanced_accuracy": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "cv_fold_scores_f1_macro": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "bootstrap_balanced_accuracy": {
+          "available": true,
+          "mean": 1.0,
+          "std": 0.0,
+          "standard_error": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "degenerate": true
+        },
+        "bootstrap_f1_macro": {
+          "available": true,
+          "mean": 1.0,
+          "std": 0.0,
+          "standard_error": 0.0,
+          "ci_low": null,
+          "ci_high": null,
+          "degenerate": true
+        },
+        "uncertainty_summary": {
+          "balanced_accuracy": {
+            "available": true,
+            "mean": 1.0,
+            "std": 0.0,
+            "standard_error": 0.0,
+            "ci_low": null,
+            "ci_high": null,
+            "degenerate": true
+          },
+          "f1_macro": {
+            "available": true,
+            "mean": 1.0,
+            "std": 0.0,
+            "standard_error": 0.0,
+            "ci_low": null,
+            "ci_high": null,
+            "degenerate": true
+          }
+        },
+        "execution_status": "ok",
+        "fallback_strategy": null,
+        "minority_class": 1,
+        "majority_class": 0,
+        "minority_precision": 0.991869918699187,
+        "minority_recall": 1.0,
+        "minority_f1": 0.9959183673469388,
+        "majority_precision": 1.0,
+        "majority_recall": 0.9934640522875817,
+        "majority_f1": 0.9967213114754099,
+        "false_positive_rate": 0.006535947712418301,
+        "false_negative_rate": 0.0,
+        "false_positive_count": 1,
+        "false_negative_count": 0,
+        "binary_confusion_matrix_majority_first": [
+          [
+            152,
+            1
+          ],
+          [
+            0,
+            122
+          ]
+        ],
+        "selection_score": 1.0,
+        "selection_primary_balanced_accuracy": 1.0,
+        "selection_primary_f1_macro": 1.0,
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": null,
+        "meets_minority_precision_floor": true,
+        "selection_penalty": 0.0
+      },
+      "best_model_artifact": "outputs\\20260421_085431_6d5eaf38\\best_model.joblib",
+      "best_model_summary_path": "outputs\\20260421_085431_6d5eaf38\\best_model_summary.txt",
+      "replan_history_length": 2,
+      "plan": {
+        "steps": [
+          {
+            "name": "profile_dataset",
+            "reason": "Always profile the dataset first.",
+            "enabled": true
+          },
+          {
+            "name": "build_preprocessor",
+            "reason": "Use encoding mode: standard_ohe",
+            "enabled": true
+          },
+          {
+            "name": "select_models",
+            "reason": "Select candidate models based on dataset profile.",
+            "enabled": true
+          },
+          {
+            "name": "consult_memory_hint",
+            "reason": "Similar prior runs were found, but confidence was too low to prioritize any specific model.",
+            "enabled": true
+          },
+          {
+            "name": "tune_hyperparameters",
+            "reason": "Use lightweight search budget n_iter=5.",
+            "enabled": true
+          },
+          {
+            "name": "train_models",
+            "reason": "Train all enabled candidates.",
+            "enabled": true
+          },
+          {
+            "name": "evaluate",
+            "reason": "Evaluate trained models.",
+            "enabled": true
+          },
+          {
+            "name": "reflect",
+            "reason": "Analyze model outcomes and generate suggestions.",
+            "enabled": true
+          },
+          {
+            "name": "write_report",
+            "reason": "Write markdown summary and save artefacts.",
+            "enabled": true
+          },
+          {
+            "name": "replan_attempt",
+            "reason": "Added after reflection-driven replanning.",
+            "enabled": true
+          }
+        ],
+        "settings": {
+          "memory_mode": "similarity",
+          "memory_confidence": "very_low",
+          "similarity_top_k": 3,
+          "threshold_tuning": true,
+          "threshold_objective": "balanced_accuracy",
+          "threshold_grid_mode": "standard",
+          "threshold_minority_precision_floor": null,
+          "use_smote": false,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": null,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.6,
+            "f1_macro": 0.4,
+            "minority_precision": 0.0,
+            "minority_recall": 0.0
+          },
+          "focus_top_models_only": false
+        },
+        "summary": [
+          "profile_dataset",
+          "build_preprocessor",
+          "select_models",
+          "consult_memory_hint",
+          "tune_hyperparameters",
+          "train_models",
+          "evaluate",
+          "reflect",
+          "write_report",
+          "replan_attempt"
+        ],
+        "effective_execution": {
+          "threshold_tuning": true,
+          "threshold_objective": "balanced_accuracy",
+          "threshold_grid_mode": "standard",
+          "threshold_minority_precision_floor": null,
+          "use_smote": false,
+          "use_tuning": true,
+          "cv_folds": 5,
+          "search_budget_n_iter": 5,
+          "encoding_mode": "standard_ohe",
+          "selection_policy": "composite",
+          "selection_minority_precision_floor": null,
+          "selection_score_weights": {
+            "balanced_accuracy": 0.6,
+            "f1_macro": 0.4,
+            "minority_precision": 0.0,
+            "minority_recall": 0.0
+          },
+          "focus_top_models_only": false,
+          "use_memory": true,
+          "use_cv": true
+        },
+        "memory_context": {
+          "exact_match_found": false,
+          "similar_datasets": [
+            {
+              "fingerprint": "fp_755babc861ad",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 1000,
+                "cols": 12
+              },
+              "imbalance_ratio": 1.618,
+              "total_missing_pct": 1.0,
+              "cosine_similarity": 0.801347,
+              "euclidean_distance": 7.038427,
+              "combined_similarity": 0.564416,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_e78e09a10861",
+              "best_model": "LogisticRegression",
+              "shape": {
+                "rows": 569,
+                "cols": 31
+              },
+              "imbalance_ratio": 1.684,
+              "total_missing_pct": 0.0,
+              "cosine_similarity": 0.653045,
+              "euclidean_distance": 26.095086,
+              "combined_similarity": 0.437397,
+              "memory_confidence": "very_low"
+            },
+            {
+              "fingerprint": "fp_a19eea707fd3",
+              "best_model": "SVC_RBF",
+              "shape": {
+                "rows": 508,
+                "cols": 16
+              },
+              "imbalance_ratio": 3.233,
+              "total_missing_pct": 13.89,
+              "cosine_similarity": 0.545254,
+              "euclidean_distance": 17.291645,
+              "combined_similarity": 0.37355,
+              "memory_confidence": "very_low"
+            }
+          ]
+        },
+        "replan_history_length": 2
+      },
+      "plan_settings": {
+        "memory_mode": "similarity",
+        "memory_confidence": "very_low",
+        "similarity_top_k": 3,
+        "threshold_tuning": true,
+        "threshold_objective": "balanced_accuracy",
+        "threshold_grid_mode": "standard",
+        "threshold_minority_precision_floor": null,
+        "use_smote": false,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": null,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.6,
+          "f1_macro": 0.4,
+          "minority_precision": 0.0,
+          "minority_recall": 0.0
+        },
+        "focus_top_models_only": false
+      },
+      "effective_execution": {
+        "threshold_tuning": true,
+        "threshold_objective": "balanced_accuracy",
+        "threshold_grid_mode": "standard",
+        "threshold_minority_precision_floor": null,
+        "use_smote": false,
+        "use_tuning": true,
+        "cv_folds": 5,
+        "search_budget_n_iter": 5,
+        "encoding_mode": "standard_ohe",
+        "selection_policy": "composite",
+        "selection_minority_precision_floor": null,
+        "selection_score_weights": {
+          "balanced_accuracy": 0.6,
+          "f1_macro": 0.4,
+          "minority_precision": 0.0,
+          "minority_recall": 0.0
+        },
+        "focus_top_models_only": false,
+        "use_memory": true,
+        "use_cv": true
+      },
+      "fingerprint": "fp_e226bdafb4f3"
+    }
+  },
+  "notes": [
+    {
+      "timestamp": "2026-04-20T16:55:28Z",
+      "msg": "Run 20260420_165513_d4250bb2: best_model=RandomForest for target=label with rows=20",
+      "note": "Run 20260420_165513_d4250bb2: best_model=RandomForest for target=label with rows=20"
+    },
+    {
+      "timestamp": "2026-04-20T16:58:04Z",
+      "msg": "Run 20260420_165619_77535e54: best_model=GradientBoosting for target=label with rows=5000",
+      "note": "Run 20260420_165619_77535e54: best_model=GradientBoosting for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T16:59:21Z",
+      "msg": "Run 20260420_165619_77535e54: best_model=GradientBoosting for target=label with rows=5000",
+      "note": "Run 20260420_165619_77535e54: best_model=GradientBoosting for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T18:50:24Z",
+      "msg": "Run 20260420_184855_170413e9: best_model=GradientBoosting for target=label with rows=5000",
+      "note": "Run 20260420_184855_170413e9: best_model=GradientBoosting for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T18:51:40Z",
+      "msg": "Run 20260420_184855_170413e9: best_model=GradientBoosting for target=label with rows=5000",
+      "note": "Run 20260420_184855_170413e9: best_model=GradientBoosting for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T19:10:15Z",
+      "msg": "Run 20260420_190657_e9cba661: best_model=GradientBoosting for target=label with rows=5000",
+      "note": "Run 20260420_190657_e9cba661: best_model=GradientBoosting for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T19:15:43Z",
+      "msg": "Run 20260420_190657_e9cba661: best_model=SVC_RBF for target=label with rows=5000",
+      "note": "Run 20260420_190657_e9cba661: best_model=SVC_RBF for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T19:35:45Z",
+      "msg": "Run 20260420_193235_fe5f09a2: best_model=GradientBoosting for target=label with rows=5000",
+      "note": "Run 20260420_193235_fe5f09a2: best_model=GradientBoosting for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T19:41:05Z",
+      "msg": "Run 20260420_193235_fe5f09a2: best_model=SVC_RBF for target=label with rows=5000",
+      "note": "Run 20260420_193235_fe5f09a2: best_model=SVC_RBF for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T19:46:49Z",
+      "msg": "Run 20260420_194622_5e78edcf: best_model=RandomForest for target=label with rows=20",
+      "note": "Run 20260420_194622_5e78edcf: best_model=RandomForest for target=label with rows=20"
+    },
+    {
+      "timestamp": "2026-04-20T19:47:18Z",
+      "msg": "Run 20260420_194622_5e78edcf: best_model=RandomForest for target=label with rows=20",
+      "note": "Run 20260420_194622_5e78edcf: best_model=RandomForest for target=label with rows=20"
+    },
+    {
+      "timestamp": "2026-04-20T19:51:55Z",
+      "msg": "Run 20260420_194723_caf6a9b8: best_model=GradientBoosting for target=label with rows=5000",
+      "note": "Run 20260420_194723_caf6a9b8: best_model=GradientBoosting for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T19:57:22Z",
+      "msg": "Run 20260420_194723_caf6a9b8: best_model=SVC_RBF for target=label with rows=5000",
+      "note": "Run 20260420_194723_caf6a9b8: best_model=SVC_RBF for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T19:58:13Z",
+      "msg": "Run 20260420_195727_9e3bda04: best_model=RandomForest for target=third_party_verified with rows=508",
+      "note": "Run 20260420_195727_9e3bda04: best_model=RandomForest for target=third_party_verified with rows=508"
+    },
+    {
+      "timestamp": "2026-04-20T19:58:55Z",
+      "msg": "Run 20260420_195727_9e3bda04: best_model=RandomForest for target=third_party_verified with rows=508",
+      "note": "Run 20260420_195727_9e3bda04: best_model=RandomForest for target=third_party_verified with rows=508"
+    },
+    {
+      "timestamp": "2026-04-20T20:40:32Z",
+      "msg": "Run 20260420_204003_fc84b0c7: best_model=LogisticRegression for target=label with rows=569",
+      "note": "Run 20260420_204003_fc84b0c7: best_model=LogisticRegression for target=label with rows=569"
+    },
+    {
+      "timestamp": "2026-04-20T20:40:34Z",
+      "msg": "Run 20260420_204003_fc84b0c7: best_model=LogisticRegression for target=label with rows=569",
+      "note": "Run 20260420_204003_fc84b0c7: best_model=LogisticRegression for target=label with rows=569"
+    },
+    {
+      "timestamp": "2026-04-20T20:41:07Z",
+      "msg": "Run 20260420_204038_f673480a: best_model=LogisticRegression for target=label with rows=569",
+      "note": "Run 20260420_204038_f673480a: best_model=LogisticRegression for target=label with rows=569"
+    },
+    {
+      "timestamp": "2026-04-20T20:41:09Z",
+      "msg": "Run 20260420_204038_f673480a: best_model=LogisticRegression for target=label with rows=569",
+      "note": "Run 20260420_204038_f673480a: best_model=LogisticRegression for target=label with rows=569"
+    },
+    {
+      "timestamp": "2026-04-20T20:41:45Z",
+      "msg": "Run 20260420_204113_5bc7f933: best_model=RandomForest for target=third_party_verified with rows=508",
+      "note": "Run 20260420_204113_5bc7f933: best_model=RandomForest for target=third_party_verified with rows=508"
+    },
+    {
+      "timestamp": "2026-04-20T20:42:10Z",
+      "msg": "Run 20260420_204113_5bc7f933: best_model=SVC_RBF for target=third_party_verified with rows=508",
+      "note": "Run 20260420_204113_5bc7f933: best_model=SVC_RBF for target=third_party_verified with rows=508"
+    },
+    {
+      "timestamp": "2026-04-20T20:42:41Z",
+      "msg": "Run 20260420_204214_fbddcb06: best_model=GradientBoosting for target=third_party_verified with rows=508",
+      "note": "Run 20260420_204214_fbddcb06: best_model=GradientBoosting for target=third_party_verified with rows=508"
+    },
+    {
+      "timestamp": "2026-04-20T20:43:09Z",
+      "msg": "Run 20260420_204214_fbddcb06: best_model=RandomForest for target=third_party_verified with rows=508",
+      "note": "Run 20260420_204214_fbddcb06: best_model=RandomForest for target=third_party_verified with rows=508"
+    },
+    {
+      "timestamp": "2026-04-20T20:48:19Z",
+      "msg": "Run 20260420_204314_31c7cdd5: best_model=GradientBoosting for target=label with rows=5000",
+      "note": "Run 20260420_204314_31c7cdd5: best_model=GradientBoosting for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T20:52:48Z",
+      "msg": "Run 20260420_204314_31c7cdd5: best_model=SVC_RBF for target=label with rows=5000",
+      "note": "Run 20260420_204314_31c7cdd5: best_model=SVC_RBF for target=label with rows=5000"
+    },
+    {
+      "timestamp": "2026-04-20T21:21:16Z",
+      "msg": "Run 20260420_212030_500fff02: best_model=RandomForest for target=third_party_verified with rows=508",
+      "note": "Run 20260420_212030_500fff02: best_model=RandomForest for target=third_party_verified with rows=508"
+    },
+    {
+      "timestamp": "2026-04-20T21:21:53Z",
+      "msg": "Run 20260420_212030_500fff02: best_model=SVC_RBF for target=third_party_verified with rows=508",
+      "note": "Run 20260420_212030_500fff02: best_model=SVC_RBF for target=third_party_verified with rows=508"
+    },
+    {
+      "timestamp": "2026-04-20T22:26:18Z",
+      "msg": "Run 20260420_222551_884313bd: best_model=SVC_RBF for target=churned with rows=1000",
+      "note": "Run 20260420_222551_884313bd: best_model=SVC_RBF for target=churned with rows=1000"
+    },
+    {
+      "timestamp": "2026-04-20T22:26:22Z",
+      "msg": "Run 20260420_222551_884313bd: best_model=SVC_RBF for target=churned with rows=1000",
+      "note": "Run 20260420_222551_884313bd: best_model=SVC_RBF for target=churned with rows=1000"
+    },
+    {
+      "timestamp": "2026-04-20T22:36:03Z",
+      "msg": "Run 20260420_223553_cb72c797: best_model=DummyMostFrequent for target=loan_default with rows=1000",
+      "note": "Run 20260420_223553_cb72c797: best_model=DummyMostFrequent for target=loan_default with rows=1000"
+    },
+    {
+      "timestamp": "2026-04-20T22:36:13Z",
+      "msg": "Run 20260420_223553_cb72c797: best_model=DummyMostFrequent for target=loan_default with rows=1000",
+      "note": "Run 20260420_223553_cb72c797: best_model=DummyMostFrequent for target=loan_default with rows=1000"
+    },
+    {
+      "timestamp": "2026-04-20T22:45:18Z",
+      "msg": "Run 20260420_224443_e061bf5a: best_model=GradientBoosting for target=credit_risk with rows=1000",
+      "note": "Run 20260420_224443_e061bf5a: best_model=GradientBoosting for target=credit_risk with rows=1000"
+    },
+    {
+      "timestamp": "2026-04-20T22:45:30Z",
+      "msg": "Run 20260420_224443_e061bf5a: best_model=GradientBoosting for target=credit_risk with rows=1000",
+      "note": "Run 20260420_224443_e061bf5a: best_model=GradientBoosting for target=credit_risk with rows=1000"
+    },
+    {
+      "timestamp": "2026-04-21T08:54:59Z",
+      "msg": "Run 20260421_085431_6d5eaf38: best_model=SVC_RBF for target=class with rows=1372",
+      "note": "Run 20260421_085431_6d5eaf38: best_model=SVC_RBF for target=class with rows=1372"
+    },
+    {
+      "timestamp": "2026-04-21T08:55:28Z",
+      "msg": "Run 20260421_085431_6d5eaf38: best_model=SVC_RBF for target=class with rows=1372",
+      "note": "Run 20260421_085431_6d5eaf38: best_model=SVC_RBF for target=class with rows=1372"
+    }
+  ],
+  "updated_at": "2026-04-21T08:55:28Z"
+}
